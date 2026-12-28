@@ -1,0 +1,375 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title data-en="24h.pi.lab — Build a 24/7 AI Lab on a Raspberry Pi, without a Mac mini" data-ko="24h.pi.lab — 맥미니 없이 라즈베리파이로 만드는 24시간 AI 실험실">24h.pi.lab — Build a 24/7 AI Lab on a Raspberry Pi, without a Mac mini</title>
+  <meta name="description" data-en="A Raspberry Pi 5 + SSD runs a 24/7 AI news digest: free Python script, free sample chapter, and a 22-page setup guide (English $9 / 한국어 ₩12,000). No income guaranteed." data-ko="라즈베리파이 5 + SSD로 돌리는 24시간 AI 뉴스 다이제스트 — 무료 Python 스크립트, 무료 샘플 챕터, 22쪽 세팅 가이드(영어 $9 / 한국어 ₩12,000). 수익을 보장하지 않습니다." content="A Raspberry Pi 5 + SSD runs a 24/7 AI news digest: free Python script, free sample chapter, and a 22-page setup guide (English $9 / 한국어 ₩12,000). No income guaranteed.">
+  <meta name="author" content="24h_pi_lab">
+  <meta name="theme-color" content="#0B1D2A">
+  <link rel="canonical" href="https://24h-pi-lab.github.io/">
+  <link rel="icon" type="image/png" href="/assets/avatar-v1.png">
+  <link rel="apple-touch-icon" href="/assets/avatar-v1.png">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="24h.pi.lab">
+  <meta property="og:title" content="24h.pi.lab — Build a 24/7 AI Lab on a Raspberry Pi, without a Mac mini">
+  <meta property="og:description" content="Free Python script + free sample chapter + a 22-page setup guide. A Raspberry Pi 5 + SSD runs at 07:00 every day — failures included, income never guaranteed.">
+  <meta property="og:url" content="https://24h-pi-lab.github.io/">
+  <meta property="og:image" content="https://24h-pi-lab.github.io/assets/cover-en.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="24h.pi.lab — Build a 24/7 AI Lab on a Raspberry Pi">
+  <meta name="twitter:description" content="Free script, free sample chapter, 22-page setup guide. No income guaranteed.">
+  <meta name="twitter:image" content="https://24h-pi-lab.github.io/assets/cover-en.png">
+  <link rel="stylesheet" href="/assets/style.css">
+  <!-- Google AdSense: paste the AdSense script here once the site is approved. Not configured yet. -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "@id": "https://24h-pi-lab.github.io/#website",
+        "url": "https://24h-pi-lab.github.io/",
+        "name": "24h.pi.lab",
+        "description": "Build a 24/7 AI lab on a Raspberry Pi — free script, free sample chapter, and the 24h_pi_lab setup guide.",
+        "inLanguage": ["en", "ko"],
+        "publisher": { "@id": "https://24h-pi-lab.github.io/#org" }
+      },
+      {
+        "@type": "Organization",
+        "@id": "https://24h-pi-lab.github.io/#org",
+        "name": "24h_pi_lab",
+        "url": "https://24h-pi-lab.github.io/",
+        "logo": "https://24h-pi-lab.github.io/assets/avatar-v1.png",
+        "sameAs": [
+          "https://github.com/24h-pi-lab",
+          "https://www.youtube.com/@24h_pi_lab",
+          "https://www.threads.com/@24h.pi.lab",
+          "https://www.instagram.com/24h.pi.lab/",
+          "https://litt.ly/24h.pi.lab"
+        ]
+      }
+    ]
+  }
+  </script>
+  <script src="/assets/site.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="/" aria-label="24h.pi.lab home">
+      <span class="brand-mark">24h</span>
+      <span class="brand-text">
+        <span class="brand-name">24h_pi_lab</span>
+        <span class="brand-domain">24h.pi.lab</span>
+      </span>
+    </a>
+    <button class="nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="site-nav" data-nav-toggle>
+      <span></span><span></span><span></span>
+    </button>
+    <nav class="site-nav" id="site-nav" data-nav aria-label="Main">
+      <a href="/sample/" data-en="Free sample" data-ko="무료 샘플">Free sample</a>
+      <a href="/blog/" data-en="Blog" data-ko="블로그">Blog</a>
+      <a href="/gear/" data-en="Gear" data-ko="부품 리스트">Gear</a>
+      <a href="/about/" data-en="About" data-ko="소개">About</a>
+      <a class="btn btn-primary btn-sm nav-cta" href="https://lab24h.gumroad.com/l/uybkzi" target="_blank" rel="noopener" data-en="Get the guide — $9" data-ko="가이드 구매 — $9">Get the guide — $9</a>
+    </nav>
+    <div class="lang-toggle" role="group" aria-label="Language">
+      <button class="lang-btn active" type="button" data-set-lang="en" aria-pressed="true">EN</button>
+      <button class="lang-btn" type="button" data-set-lang="ko" aria-pressed="false">한국어</button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- ================= HERO ================= -->
+  <section class="hero">
+    <div class="container">
+      <div class="hero-grid">
+        <div>
+          <div class="hero-eyebrow" data-en="RASPBERRY PI 24/7 LAB · BUILD IN PUBLIC" data-ko="라즈베리파이 24시간 실험실 · 빌드 인 퍼블릭">RASPBERRY PI 24/7 LAB · BUILD IN PUBLIC</div>
+          <h1 class="hero-title" data-en-html="Build a 24/7 AI lab on a <span class=&quot;mint&quot;>Raspberry Pi</span> — without a Mac mini." data-ko-html="<span class=&quot;mint&quot;>라즈베리파이</span>로 만드는 24시간 AI 실험실 — 맥미니 없이.">Build a 24/7 AI lab on a <span class="mint">Raspberry Pi</span> — without a Mac mini.</h1>
+          <p class="hero-sub" data-en="A Raspberry Pi 5 + SSD (roughly $100–150) runs a small caretaker that wakes at 07:00, pulls AI headlines, summarizes them in 3 lines, and posts them to Discord. Here is the free script, a free sample chapter, and the 22-page setup guide — parts, prompts, checklists, failures included." data-ko="라즈베리파이 5 + SSD(대략 $100~150) 한 대가 매일 아침 7시에 깨어나 AI 뉴스를 모으고, 3줄로 요약해 디스코드로 보냅니다. 무료 스크립트, 무료 샘플 챕터, 그리고 22쪽 세팅 가이드(부품·지시문·체크리스트·실패 기록)를 이곳에 모두 열어 두었습니다.">A Raspberry Pi 5 + SSD (roughly $100–150) runs a small caretaker that wakes at 07:00, pulls AI headlines, summarizes them in 3 lines, and posts them to Discord. Here is the free script, a free sample chapter, and the 22-page setup guide — parts, prompts, checklists, failures included.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="https://github.com/24h-pi-lab/pi-news-digest" target="_blank" rel="noopener" data-en="Get the free script ↗" data-ko="무료 스크립트 받기 ↗">Get the free script ↗</a>
+            <a class="btn btn-ghost" href="/sample/" data-en="Read the free sample →" data-ko="무료 샘플 읽기 →">Read the free sample →</a>
+            <a class="btn btn-soft" href="https://lab24h.gumroad.com/l/uybkzi" target="_blank" rel="noopener" data-en="Guide — $9" data-ko="가이드 — $9">Guide — $9</a>
+          </div>
+          <ul class="hero-facts">
+            <li data-en="22-page A4 PDF (EN + KR)" data-ko="22쪽 A4 PDF (영어·한국어)">22-page A4 PDF (EN + KR)</li>
+            <li data-en="225-line Python script · stdlib only" data-ko="225줄 Python 스크립트 · 표준 라이브러리만">225-line Python script · stdlib only</li>
+            <li data-en="Runs on cron at 07:00" data-ko="매일 07:00 cron 실행">Runs on cron at 07:00</li>
+            <li data-en="No income guaranteed" data-ko="수익 보장 없음">No income guaranteed</li>
+          </ul>
+        </div>
+
+        <div class="cover-stack" aria-hidden="false">
+          <div class="cover-badge"><img src="/assets/avatar-v1.webp" alt="" width="22" height="22"> 24h_pi_lab · v1.0</div>
+          <div class="cover-card back">
+            <img src="/assets/cover-kr.webp" alt="Korean edition cover: 24시간 돌아가는 AI 팀 &amp; 라즈베리파이 실험실 — 세팅 가이드 v1" width="760" height="1074" loading="lazy">
+          </div>
+          <div class="cover-card front">
+            <img src="/assets/cover-en.webp" alt="English edition cover: The 24/7 AI Team &amp; Raspberry Pi Lab — Setup Guide v1" width="760" height="1074">
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= LADDER ================= -->
+  <section class="section" id="ladder">
+    <div class="container">
+      <div class="section-head">
+        <div class="kicker" data-en="THE LADDER · FREE → PAID" data-ko="수익 사다리 · 무료 → 유료">THE LADDER · FREE → PAID</div>
+        <h2 class="section-title" data-en="Start free. Go deeper only if it earns its price." data-ko="무료로 시작하고, 값어치를 할 때만 더 깊이.">Start free. Go deeper only if it earns its price.</h2>
+        <p class="section-sub" data-en="Two things are free forever: the script that runs the lab, and the first two chapters of the guide. The paid guide is the rest of the process." data-ko="영원히 무료인 것이 두 가지 있습니다. 실험실을 돌리는 스크립트와, 가이드의 앞 두 챕터입니다. 유료 가이드는 그다음 과정 전체입니다.">Two things are free forever: the script that runs the lab, and the first two chapters of the guide. The paid guide is the rest of the process.</p>
+      </div>
+
+      <div class="grid-2">
+        <article class="card card-hover">
+          <div class="chip chip-free" data-en="L0 · FREE · OPEN SOURCE" data-ko="L0 · 무료 · 오픈소스">L0 · FREE · OPEN SOURCE</div>
+          <h3 data-en="Pi News Digest — the script that runs Lab #1" data-ko="Pi News Digest — 실험 1호를 돌리는 스크립트">Pi News Digest — the script that runs Lab #1</h3>
+          <p data-en="A 225-line Python script (standard library only) that fetches RSS/Atom headlines, filters them by keyword, asks any OpenAI-compatible endpoint for a 3-line summary, and posts one message to a Discord webhook at 07:00. No LLM key? It falls back to the top 3 raw headlines instead of going silent." data-ko="225줄 Python 스크립트(표준 라이브러리만 사용)가 RSS/Atom 헤드라인을 가져와 키워드로 거르고, OpenAI 호환 API에 3줄 요약을 요청해 매일 07:00 디스코드 웹훅으로 한 통만 보냅니다. LLM 키가 없으면 조용히 실패하지 않고 원문 헤드라인 3줄로 대체 발송합니다.">A 225-line Python script (standard library only) that fetches RSS/Atom headlines, filters them by keyword, asks any OpenAI-compatible endpoint for a 3-line summary, and posts one message to a Discord webhook at 07:00. No LLM key? It falls back to the top 3 raw headlines instead of going silent.</p>
+          <ul class="tick-list">
+            <li><code>news_digest.py</code> — <span data-en="225 lines, Python 3.9+ stdlib only" data-ko="225줄, Python 3.9+ 표준 라이브러리만">225 lines, Python 3.9+ stdlib only</span></li>
+            <li><code>.env.example</code> + <code>cron.example</code> — <span data-en="7 env vars, ready to copy" data-ko="환경변수 7개, 복사해서 사용">7 env vars, ready to copy</span></li>
+            <li data-en="README: install, --dry-run, --force, timezone check" data-ko="README: 설치, --dry-run, --force, 시간대 확인">README: install, --dry-run, --force, timezone check</li>
+            <li data-en="state/last_run.json stops double posts" data-ko="state/last_run.json으로 하루 두 번 전송 방지">state/last_run.json stops double posts</li>
+          </ul>
+          <a class="btn btn-ghost btn-block" href="https://github.com/24h-pi-lab/pi-news-digest" target="_blank" rel="noopener" data-en="View on GitHub ↗" data-ko="GitHub에서 보기 ↗">View on GitHub ↗</a>
+          <p class="article-footnote mono">github.com/24h-pi-lab/pi-news-digest</p>
+        </article>
+
+        <article class="card card-hover">
+          <div class="chip chip-free" data-en="L0 · FREE · SAMPLE CHAPTER" data-ko="L0 · 무료 · 샘플 챕터">L0 · FREE · SAMPLE CHAPTER</div>
+          <h3 data-en="Read Part 1 &amp; 2 of the guide first" data-ko="가이드의 Part 1·2를 먼저 읽어 보세요">Read Part 1 &amp; 2 of the guide first</h3>
+          <p data-en="The role-separation rules and the full Raspberry Pi 5 + SSD starter kit — the four-role table, the two-pass rule, a 10-point review checklist, the parts list, Lab #1 setup, .env, cron, and the failure-log template. No email, no sign-up." data-ko="역할 분리 규칙과 라즈베리파이 5 + SSD 시작 키트 전체 — 4역할 표, 2패스 규칙, 검수 10항목 체크리스트, 준비물 표, 실험 1호 세팅, .env, cron, 실패 기록 템플릿까지. 이메일도, 가입도 필요 없습니다.">The role-separation rules and the full Raspberry Pi 5 + SSD starter kit — the four-role table, the two-pass rule, a 10-point review checklist, the parts list, Lab #1 setup, .env, cron, and the failure-log template. No email, no sign-up.</p>
+          <ul class="tick-list">
+            <li data-en="Part 1 · Why a solo AI session doesn't make money" data-ko="Part 1 · 혼자 쓰는 AI 세션은 왜 돈이 안 되는가">Part 1 · Why a solo AI session doesn't make money</li>
+            <li data-en="Part 2 · Raspberry Pi 5 + SSD starter kit &amp; Lab #1" data-ko="Part 2 · 라즈베리파이 5 + SSD 시작 키트 &amp; 실험 1호">Part 2 · Raspberry Pi 5 + SSD starter kit &amp; Lab #1</li>
+            <li data-en="Copy buttons on every command" data-ko="모든 명령에 복사 버튼">Copy buttons on every command</li>
+          </ul>
+          <a class="btn btn-ghost btn-block" href="/sample/" data-en="Read the free sample →" data-ko="무료 샘플 읽기 →">Read the free sample →</a>
+          <p class="article-footnote mono">/sample/ · opens in your browser</p>
+        </article>
+      </div>
+
+      <div class="tier tier-paid" style="margin-top:1.25rem">
+        <div class="chip chip-paid" data-en="L1 · PAID · SETUP GUIDE v1 · 22 PAGES" data-ko="L1 · 유료 · 세팅 가이드 v1 · 22쪽">L1 · PAID · SETUP GUIDE v1 · 22 PAGES</div>
+        <h3 class="tier-title" data-en="The 24/7 AI Team &amp; Raspberry Pi Lab — Setup Guide v1" data-ko="24시간 돌아가는 AI 팀 &amp; 라즈베리파이 실험실 — 세팅 가이드 v1">The 24/7 AI Team &amp; Raspberry Pi Lab — Setup Guide v1</h3>
+        <p class="tier-desc" data-en="One setup, two editions. Each is a 22-page A4 PDF plus the full news_digest.py script — the complete process with the failures left in." data-ko="하나의 세팅, 두 가지 판. 각각 22쪽 A4 PDF와 news_digest.py 스크립트 전문이 들어 있으며, 실패한 부분까지 그대로 담았습니다.">One setup, two editions. Each is a 22-page A4 PDF plus the full news_digest.py script — the complete process with the failures left in.</p>
+
+        <div class="edition-grid">
+          <div class="edition">
+            <div class="edition-cover">
+              <img src="/assets/cover-en.webp" alt="English Edition cover — The 24/7 AI Team &amp; Raspberry Pi Lab" width="760" height="1074" loading="lazy">
+            </div>
+            <div class="edition-body">
+              <h4>English Edition</h4>
+              <p class="edition-meta">22-page A4 PDF + news_digest.py · English · v1.0 (Dec 20, 2026)</p>
+              <div class="price-row">
+                <span class="price-now">$9</span>
+                <span class="price-badge">LAUNCH PRICE</span>
+                <span class="price-was">Reg. $19 after launch</span>
+              </div>
+              <p class="small muted" data-en="Parts 1–6 + Appendices A–C: role separation, Pi starter kit, Discord workspace, Gumroad fees &amp; payouts, 29-case research, six copy-paste prompts, 7-day checklist, full script." data-ko="이 페이지는 영어판 소개입니다. 한국어 독자분께는 아래 한국어판을 추천합니다. 구성은 동일합니다.">Parts 1–6 + Appendices A–C: role separation, Pi starter kit, Discord workspace, Gumroad fees &amp; payouts, 29-case research, six copy-paste prompts, 7-day checklist, full script.</p>
+              <a class="btn btn-primary" href="https://lab24h.gumroad.com/l/uybkzi" target="_blank" rel="noopener" data-en="Get the English Edition — $9 ↗" data-ko="영어판 구매 — $9 ↗">Get the English Edition — $9 ↗</a>
+            </div>
+          </div>
+
+          <div class="edition">
+            <div class="edition-cover">
+              <img src="/assets/cover-kr.webp" alt="한국어판 표지 — 24시간 돌아가는 AI 팀 &amp; 라즈베리파이 실험실 세팅 가이드 v1" width="760" height="1074" loading="lazy">
+            </div>
+            <div class="edition-body">
+              <h4>한국어판 — 세팅 가이드 v1</h4>
+              <p class="edition-meta">22쪽 A4 PDF + news_digest.py · 한국어 · v1.0 (2026-12-20)</p>
+              <div class="price-row">
+                <span class="price-now">₩12,000</span>
+                <span class="price-was" data-en="One real price — no inflated list price" data-ko="정가 부풀리기·가짜 할인 없음">One real price — no inflated list price</span>
+              </div>
+              <p class="small muted">Part 1~6 + 부록 A~C: 역할 분리 구조, 라즈베리파이 시작 키트, 디스코드 작업실, Gumroad 수수료·원화 정산, 29개 사례 리서치, 복붙 지시문 6종, 7일 체크리스트, 스크립트 전문.</p>
+              <a class="btn btn-primary" href="https://lab24h.gumroad.com/l/24h-pi-lab-ai-team-setup-kr-v1" target="_blank" rel="noopener" data-en="Buy the Korean Edition — ₩12,000 ↗" data-ko="한국어판 구매 — ₩12,000 ↗">Buy the Korean Edition — ₩12,000 ↗</a>
+            </div>
+          </div>
+        </div>
+
+        <p class="article-footnote" data-en="Digital product · personal one-person license · no resale or redistribution. Prices are what the Gumroad page shows at launch; Gumroad is the merchant of record. No income or results are guaranteed." data-ko="디지털 상품 · 개인용 1인 라이선스 · 재판매·배포 금지. 가격은 Gumroad 상품 페이지에 표시된 값이며, 결제·환불은 Gumroad를 통해 처리됩니다. 수익이나 결과를 보장하지 않습니다.">Digital product · personal one-person license · no resale or redistribution. Prices are what the Gumroad page shows at launch; Gumroad is the merchant of record. No income or results are guaranteed.</p>
+      </div>
+
+      <div class="ladder-foot">
+        <span data-en="Just here for the hardware? The parts list lives on the Gear page — affiliate links are not live yet." data-ko="부품만 궁금하신가요? 부품 리스트는 Gear 페이지에 있습니다 — 제휴 링크는 아직 연결 전입니다.">Just here for the hardware? The parts list lives on the Gear page — affiliate links are not live yet.</span>
+        <a class="btn btn-soft btn-sm" href="/gear/" data-en="See the Gear list →" data-ko="부품 리스트 보기 →">See the Gear list →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= WHAT'S INSIDE ================= -->
+  <section class="section" id="inside" style="padding-top:1rem">
+    <div class="container">
+      <div class="section-head">
+        <div class="kicker" data-en="WHAT'S INSIDE THE GUIDE" data-ko="가이드 구성">WHAT'S INSIDE THE GUIDE</div>
+        <h2 class="section-title" data-en="Six parts. One real setup." data-ko="여섯 파트, 하나의 실제 세팅.">Six parts. One real setup.</h2>
+        <p class="section-sub" data-en="Every part is what we actually set up and checked — with numbers tagged Measured, Estimate, or Self-reported (unverified)." data-ko="모든 파트는 직접 세팅하고 확인한 내용입니다. 숫자에는 실측·추정·본인 표기(외부 미검증) 태그를 붙였습니다.">Every part is what we actually set up and checked — with numbers tagged Measured, Estimate, or Self-reported (unverified).</p>
+      </div>
+
+      <div class="part-grid">
+        <div class="part-card">
+          <div class="num">PART 01</div>
+          <h3 data-en="Role separation" data-ko="역할 분리">Role separation</h3>
+          <p data-en="Why a solo AI session doesn't make money. Four roles, the two-pass rule, the 10-point review checklist, a 4-line number report, and the 3·5·20-minute check rhythm." data-ko="혼자 쓰는 AI 세션이 돈이 안 되는 이유. 4역할, 2패스 규칙, 검수 10항목 체크리스트, 숫자 4줄 보고, 3·5·20분 점검 리듬.">Why a solo AI session doesn't make money. Four roles, the two-pass rule, the 10-point review checklist, a 4-line number report, and the 3·5·20-minute check rhythm.</p>
+        </div>
+        <div class="part-card">
+          <div class="num">PART 02</div>
+          <h3 data-en="Raspberry Pi 5 + SSD starter kit" data-ko="라즈베리파이 5 + SSD 시작 키트">Raspberry Pi 5 + SSD starter kit</h3>
+          <p data-en="Parts and cost table, the Step 0–5 map, Lab #1 (07:00 AI news in 3 lines → Discord), .env, cron, failure log, and the Step 2 done checklist." data-ko="준비물·비용 표, Step 0~5 지도, 실험 1호(07:00 AI 뉴스 3줄 → 디스코드), .env, cron, 실패 기록, Step 2 완료 체크리스트.">Parts and cost table, the Step 0–5 map, Lab #1 (07:00 AI news in 3 lines → Discord), .env, cron, failure log, and the Step 2 done checklist.</p>
+        </div>
+        <div class="part-card">
+          <div class="num">PART 03</div>
+          <h3 data-en="A free AI workspace in Discord" data-ko="디스코드 무료 AI 작업실">A free AI workspace in Discord</h3>
+          <p data-en="4-channel layout, bot setup with Message Content Intent ON, webhooks, a two-gate human approval loop, and security notes." data-ko="채널 4개 구조, 봇 설정(Message Content Intent ON), 웹훅, 2단계 사람 승인 루프, 보안 수칙.">4-channel layout, bot setup with Message Content Intent ON, webhooks, a two-gate human approval loop, and security notes.</p>
+        </div>
+        <div class="part-card">
+          <div class="num">PART 04</div>
+          <h3 data-en="Gumroad with $0 upfront" data-ko="자본금 $0으로 Gumroad 시작">Gumroad with $0 upfront</h3>
+          <p data-en="Fees (10% + $0.50, card 2.9% + $0.30, Discover 30%), payout notes, pre-listing checks, and product-page copy." data-ko="수수료(10% + $0.50, 카드 2.9% + $0.30, Discover 30%), 정산 메모, 등록 전 체크, 상품 페이지 카피.">Fees (10% + $0.50, card 2.9% + $0.30, Discover 30%), payout notes, pre-listing checks, and product-page copy.</p>
+        </div>
+        <div class="part-card">
+          <div class="num">PART 05</div>
+          <h3 data-en="29-case research" data-ko="29개 사례 리서치">29-case research</h3>
+          <p data-en="Six patterns that work vs. six traps to skip — from 29 public cases collected Dec 18–20, 2026." data-ko="통하는 공식 6 vs 피할 함정 6 — 2026년 12월 18~20일에 공개 페이지에서 수집한 29개 사례.">Six patterns that work vs. six traps to skip — from 29 public cases collected Dec 18–20, 2026.</p>
+        </div>
+        <div class="part-card">
+          <div class="num">PART 06</div>
+          <h3 data-en="Six prompts + 7-day checklist" data-ko="복붙 지시문 6종 + 7일 체크리스트">Six prompts + 7-day checklist</h3>
+          <p data-en="Six copy-paste prompts (make, review, pre-publish, report, failure log, launch), a 7-day checklist and number tracker, KPI gates, and retrospective questions." data-ko="복붙 지시문 6종(제작·검수·발행 전·보고·실패 기록·런칭), 7일 체크리스트와 숫자 점검표, KPI 기준, 회고 질문.">Six copy-paste prompts (make, review, pre-publish, report, failure log, launch), a 7-day checklist and number tracker, KPI gates, and retrospective questions.</p>
+        </div>
+      </div>
+
+      <div class="stats">
+        <div class="stat"><div class="sv">22</div><div class="sl" data-en="A4 pages · v1.0 · English &amp; Korean editions" data-ko="A4쪽 · v1.0 · 영어판·한국어판">A4 pages · v1.0 · English &amp; Korean editions</div></div>
+        <div class="stat"><div class="sv">29</div><div class="sl" data-en="public cases reviewed (Dec 18–20, 2026)" data-ko="공개 사례 검토 (2026-12-18~20)">public cases reviewed (Dec 18–20, 2026)</div></div>
+        <div class="stat"><div class="sv">6</div><div class="sl" data-en="copy-paste prompts + 7-day checklist" data-ko="복붙 지시문 + 7일 체크리스트">copy-paste prompts + 7-day checklist</div></div>
+        <div class="stat"><div class="sv">225</div><div class="sl" data-en="lines of Python · stdlib only · Appendix C" data-ko="줄 Python · 표준 라이브러리만 · 부록 C">lines of Python · stdlib only · Appendix C</div></div>
+      </div>
+      <p class="article-footnote" data-en="Appendices A–C: 29 cases at a glance · verification standards, sources &amp; FAQ · the full news_digest.py script with env vars and function map." data-ko="부록 A~C: 29개 사례 한눈에 보기 · 확인 기준·출처·FAQ · 환경변수와 함수 지도가 담긴 news_digest.py 전문.">Appendices A–C: 29 cases at a glance · verification standards, sources &amp; FAQ · the full news_digest.py script with env vars and function map.</p>
+    </div>
+  </section>
+
+  <!-- ================= HONEST VERSION ================= -->
+  <section class="section" id="honest" style="padding-top:1rem">
+    <div class="container">
+      <div class="section-head">
+        <div class="kicker" data-en="THE HONEST VERSION" data-ko="솔직한 이야기">THE HONEST VERSION</div>
+        <h2 class="section-title" data-en="What this is — and what it is not." data-ko="이것이 무엇이고, 무엇이 아닌지.">What this is — and what it is not.</h2>
+      </div>
+
+      <div class="grid-3">
+        <div class="card">
+          <h3 data-en="A Pi isn't a money printer." data-ko="라즈베리파이는 돈을 찍는 기계가 아닙니다.">A Pi isn't a money printer.</h3>
+          <p class="muted" data-en="It's a 24/7 caretaker: it wakes at a fixed time, calls an API, and reports back. Any income comes from what you write up about the process — not from the board." data-ko="정해진 시간에 깨어나 API를 부르고 보고하는 '24시간 집사'입니다. 수익이 있다면 그 과정을 기록하고 정리한 것에서 나옵니다. 기기 자체가 돈을 만드는 것은 아닙니다.">It's a 24/7 caretaker: it wakes at a fixed time, calls an API, and reports back. Any income comes from what you write up about the process — not from the board.</p>
+        </div>
+        <div class="card">
+          <h3 data-en="Numbers carry a tag." data-ko="숫자에는 태그가 붙습니다.">Numbers carry a tag.</h3>
+          <p class="muted" data-en="Measured, Estimate, or Self-reported (unverified). No &quot;guaranteed&quot;, no &quot;$X/month&quot;, no inflated list prices, no fake discounts." data-ko="실측, 추정, 본인 표기(외부 미검증) 중 하나로 구분합니다. '보장', '월 ○○만원', 부풀린 정가, 가짜 할인은 쓰지 않습니다.">Measured, Estimate, or Self-reported (unverified). No "guaranteed", no "$X/month", no inflated list prices, no fake discounts.</p>
+        </div>
+        <div class="card">
+          <h3 data-en="Failures stay in." data-ko="실패도 지우지 않습니다.">Failures stay in.</h3>
+          <p class="muted" data-en="Cron not loading .env, a 07:00 run failing silently, timezone drift — the things that actually bite are written down, not deleted." data-ko="cron이 .env를 못 읽는 문제, 조용히 실패하던 07:00 실행, 시간대 어긋남 — 실제로 발목 잡는 것들을 지우지 않고 적어 두었습니다.">Cron not loading .env, a 07:00 run failing silently, timezone drift — the things that actually bite are written down, not deleted.</p>
+        </div>
+      </div>
+
+      <div class="compare" style="margin-top:1.25rem">
+        <div class="card">
+          <h3 data-en="Mac mini (the comparison)" data-ko="맥미니 (비교 대상)">Mac mini (the comparison)</h3>
+          <ul>
+            <li data-en="Several times the price — varies by model and date" data-ko="가격이 몇 배 — 모델·시점에 따라 다름">Several times the price — varies by model and date</li>
+            <li data-en="High-performance desktop — better for heavy local work" data-ko="고성능 데스크톱 — 무거운 로컬 작업에 더 적합">High-performance desktop — better for heavy local work</li>
+            <li data-en="Cost and power add up when you leave it on 24/7" data-ko="24시간 켜 두면 비용과 전력이 함께 듭니다">Cost and power add up when you leave it on 24/7</li>
+          </ul>
+        </div>
+        <div class="card card-mint">
+          <h3 data-en="Raspberry Pi 5 + SSD &nbsp;<span class=&quot;badge badge-real&quot;>OUR PICK</span>" data-ko="라즈베리파이 5 + SSD &nbsp;<span class=&quot;badge badge-real&quot;>우리의 선택</span>">Raspberry Pi 5 + SSD &nbsp;<span class="badge badge-real">OUR PICK</span></h3>
+          <ul>
+            <li data-en="Roughly $100–150 for a full kit — varies by configuration and date" data-ko="풀 키트 대략 $100~150 — 구성·시점에 따라 다름">Roughly $100–150 for a full kit — varies by configuration and date</li>
+            <li data-en="3–5 W — cheap to leave on around the clock" data-ko="3~5W — 24시간 켜 둬도 전기 부담이 작음">3–5 W — cheap to leave on around the clock</li>
+            <li data-en="Logs, state, and SQLite live on the SSD — better write endurance than a microSD card" data-ko="로그·상태·SQLite는 SSD에 — microSD보다 쓰기 내구성이 좋음">Logs, state, and SQLite live on the SSD — better write endurance than a microSD card</li>
+          </ul>
+        </div>
+      </div>
+      <p class="article-footnote" data-en="Prices differ by model, date, exchange rate, and store — we didn't fix them. Check the live price at checkout. We picked the Pi not for performance but because &quot;it is on at the same time every day.&quot;" data-ko="가격은 모델·시점·환율·판매처에 따라 달라 고정하지 않았습니다. 결제 시점의 실제 가격을 확인하세요. 우리가 라즈베리파이를 고른 이유는 성능이 아니라 '매일 같은 시간에 켜져 있기 때문'입니다.">Prices differ by model, date, exchange rate, and store — we didn't fix them. Check the live price at checkout. We picked the Pi not for performance but because "it is on at the same time every day."</p>
+    </div>
+  </section>
+
+  <!-- ================= CTA ================= -->
+  <section class="section-tight">
+    <div class="container">
+      <div class="cta-band">
+        <h2 data-en="Start with the free script. Read the sample. Buy the guide only if it saves you time." data-ko="무료 스크립트로 시작하고, 샘플을 읽고, 시간을 아껴 줄 때만 가이드를 사세요.">Start with the free script. Read the sample. Buy the guide only if it saves you time.</h2>
+        <p data-en="Everything you need to judge the guide is free: the code, the tables, and two full chapters." data-ko="가이드를 판단하는 데 필요한 것은 모두 무료입니다. 코드, 표, 그리고 두 개의 전체 챕터.">Everything you need to judge the guide is free: the code, the tables, and two full chapters.</p>
+        <div class="btn-row">
+          <a class="btn btn-primary" href="https://github.com/24h-pi-lab/pi-news-digest" target="_blank" rel="noopener" data-en="View on GitHub ↗" data-ko="GitHub에서 보기 ↗">View on GitHub ↗</a>
+          <a class="btn btn-ghost" href="/sample/" data-en="Read the free sample →" data-ko="무료 샘플 읽기 →">Read the free sample →</a>
+          <a class="btn btn-soft" href="https://lab24h.gumroad.com/l/uybkzi" target="_blank" rel="noopener" data-en="English Edition — $9 ↗" data-ko="영어판 — $9 ↗">English Edition — $9 ↗</a>
+          <a class="btn btn-soft" href="https://lab24h.gumroad.com/l/24h-pi-lab-ai-team-setup-kr-v1" target="_blank" rel="noopener" data-en="Korean Edition — ₩12,000 ↗" data-ko="한국어판 — ₩12,000 ↗">Korean Edition — ₩12,000 ↗</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- ================= FOOTER ================= -->
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="/">
+          <span class="brand-mark">24h</span>
+          <span class="brand-text">
+            <span class="brand-name">24h_pi_lab</span>
+            <span class="brand-domain">24h.pi.lab</span>
+          </span>
+        </a>
+        <p data-en="A standalone lab: one Raspberry Pi 5 + SSD, a 24/7 caretaker, and the records from building it." data-ko="라즈베리파이 5 + SSD 한 대, 24시간 돌아가는 집사, 그리고 그 과정의 기록을 남기는 독립 실험실입니다.">A standalone lab: one Raspberry Pi 5 + SSD, a 24/7 caretaker, and the records from building it.</p>
+      </div>
+      <div class="footer-col">
+        <h3 data-en="Explore" data-ko="둘러보기">Explore</h3>
+        <ul>
+          <li><a href="/sample/" data-en="Free sample chapter" data-ko="무료 샘플 챕터">Free sample chapter</a></li>
+          <li><a href="/blog/" data-en="Blog" data-ko="블로그">Blog</a></li>
+          <li><a href="/gear/" data-en="Gear list" data-ko="부품 리스트">Gear list</a></li>
+          <li><a href="https://github.com/24h-pi-lab/pi-news-digest" target="_blank" rel="noopener" data-en="Free script (GitHub)" data-ko="무료 스크립트 (GitHub)">Free script (GitHub)</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h3 data-en="Guide" data-ko="가이드">Guide</h3>
+        <ul>
+          <li><a href="https://lab24h.gumroad.com/l/uybkzi" target="_blank" rel="noopener" data-en="English Edition — $9" data-ko="영어판 — $9">English Edition — $9</a></li>
+          <li><a href="https://lab24h.gumroad.com/l/24h-pi-lab-ai-team-setup-kr-v1" target="_blank" rel="noopener" data-en="Korean Edition — ₩12,000" data-ko="한국어판 — ₩12,000">Korean Edition — ₩12,000</a></li>
+          <li><a href="/about/" data-en="About" data-ko="소개">About</a></li>
+          <li><a href="/contact/" data-en="Contact" data-ko="문의">Contact</a></li>
+          <li><a href="/privacy/" data-en="Privacy policy" data-ko="개인정보처리방침">Privacy policy</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h3 data-en="Follow" data-ko="팔로우">Follow</h3>
+        <ul>
+          <li><a href="https://www.youtube.com/@24h_pi_lab" target="_blank" rel="noopener">YouTube · @24h_pi_lab</a></li>
+          <li><a href="https://www.threads.com/@24h.pi.lab" target="_blank" rel="noopener">Threads · @24h.pi.lab</a></li>
+          <li><a href="https://www.instagram.com/24h.pi.lab/" target="_blank" rel="noopener">Instagram · @24h.pi.lab</a></li>
+          <li><a href="https://litt.ly/24h.pi.lab" target="_blank" rel="noopener">Littly · litt.ly/24h.pi.lab</a></li>
+          <li><a href="https://github.com/24h-pi-lab" target="_blank" rel="noopener">GitHub · 24h-pi-lab</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div>© 2026 24h_pi_lab · 24h.pi.lab</div>
+      <div class="legal" data-en="No income or results are guaranteed. Numbers are tagged Measured / Estimate / Self-reported (unverified). Outbound product links may become affiliate links and will be marked on the Gear page; advertising, when enabled, is served by Google AdSense — see the Privacy Policy." data-ko="수익이나 결과를 보장하지 않습니다. 숫자는 실측 / 추정 / 본인 표기(외부 미검증)로 구분합니다. 일부 상품 링크는 제휴 링크가 될 수 있으며 Gear 페이지에 고지합니다. 광고가 활성화되면 Google AdSense를 통해 제공되며, 자세한 내용은 개인정보처리방침에 안내합니다.">No income or results are guaranteed. Numbers are tagged Measured / Estimate / Self-reported (unverified). Outbound product links may become affiliate links and will be marked on the Gear page; advertising, when enabled, is served by Google AdSense — see the Privacy Policy.</div>
+    </div>
+  </div>
+</footer>
+</body>
+</html>
