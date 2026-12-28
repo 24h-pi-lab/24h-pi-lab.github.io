@@ -7,11 +7,11 @@ Live: <https://24h-pi-lab.github.io/>
 
 | Path | What it is |
 |---|---|
-| `index.html` | Main landing & funnel (EN default + KR/EN toggle). L0 free (GitHub script, `/sample/`) → L1 paid guide (Gumroad EN $9 / KR ₩12,000). |
+| `index.html` | Main landing & funnel (EN default + KR/EN toggle). L0 free ($0+ checklist, GitHub script, `/sample/`) → L1 paid guide (Gumroad EN $9 / KR ₩12,000). |
 | `sample/index.html` | Free sample chapter — Part 1 & 2 of the English Edition (role separation + Raspberry Pi 5 starter kit). |
 | `blog/index.html` | Blog index (lab logs & build notes). |
 | `blog/pi-5-24-7-cron-ai-digest.html` | Post #1 — the Lab #1 code, cron, failures, cost structure (1,500+ words EN). |
-| `gear/index.html` | Gear / parts list placeholder (EN/KR toggle). Affiliate link slots + disclosure placeholders ready for Amazon Associates / Coupang Partners. |
+| `gear/index.html` | Gear / parts list (EN/KR toggle). Live affiliate link for Make (`https://www.make.com/en/register?pc=hpilab24h`, `rel="sponsored noopener"`) with an affiliate disclosure at the top and under the link. Hardware slots for Amazon Associates / Coupang Partners are still TBD placeholders. |
 | `about/index.html` | About the lab (brand independence, rules, AI involvement). |
 | `privacy/index.html` | Privacy Policy (static site, GitHub Pages logs, future Google AdSense cookies, affiliate links). |
 | `contact/index.html` | Contact channels (GitHub Issues, Gumroad product page, social). No personal email published. |
@@ -22,10 +22,10 @@ Live: <https://24h-pi-lab.github.io/>
 ## Editing
 
 - **Language toggle (index & gear):** elements carry `data-en` / `data-ko` (text) or `data-en-html` / `data-ko-html` (markup). Default is English; choice is stored in `localStorage["24h_lang"]`. `?lang=ko` also works.
-- **Affiliate links (gear):** replace `<span class="slot">Amazon · TBD</span>` cells with `<a href="…" target="_blank" rel="sponsored noopener">Amazon ↗</a>` and switch the placeholder notice in `#affiliate-disclosure` to the live disclosure lines (Amazon Associates + 쿠팡 파트너스 wording is already reserved in the box). Update `sitemap.xml` lastmod.
+- **Affiliate links (gear):** Make is live (`https://www.make.com/en/register?pc=hpilab24h`, `rel="sponsored noopener"`) — keep its disclosure (EN "Affiliate disclosure:" / KR "제휴 링크 안내:") in `#affiliate-disclosure` and under the link. Hardware links are still TBD: replace `<span class="slot">Amazon · TBD</span>` cells with `<a href="…" target="_blank" rel="sponsored noopener">Amazon ↗</a>` and update the hardware note in `#affiliate-disclosure` (Amazon Associates + 쿠팡 파트너스 wording is already reserved in the box). Update `sitemap.xml` lastmod.
 - **Google AdSense:** every page has a comment in `<head>`: `<!-- Google AdSense: paste the AdSense script here once the site is approved. Not configured yet. -->`. Paste the AdSense snippet there (and add `ads.txt` with your publisher ID) after approval. The Privacy Policy already covers AdSense cookies.
 - **New blog posts:** add `blog/<slug>.html` (copy the structure of the first post), add a card to `blog/index.html`, and add the URL to `sitemap.xml`.
-- **Prices / links:** Gumroad EN = `https://lab24h.gumroad.com/l/uybkzi`, KR = `https://lab24h.gumroad.com/l/24h-pi-lab-ai-team-setup-kr-v1`; script repo = `https://github.com/24h-pi-lab/pi-news-digest`.
+- **Prices / links:** Gumroad free checklist = `https://lab24h.gumroad.com/l/pi-setup-checklist`; EN = `https://lab24h.gumroad.com/l/uybkzi`, KR = `https://lab24h.gumroad.com/l/24h-pi-lab-ai-team-setup-kr-v1`; script repo = `https://github.com/24h-pi-lab/pi-news-digest`.
 
 ## Local preview
 
