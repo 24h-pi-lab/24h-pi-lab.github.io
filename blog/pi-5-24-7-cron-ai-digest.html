@@ -1,0 +1,341 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Running a 24/7 AI news digest on a Raspberry Pi 5 with cron | 24h.pi.lab</title>
+  <meta name="description" content="How a Raspberry Pi 5 + SSD runs a 07:00 AI news digest with a 225-line Python script (standard library only), Discord webhook, cron, and a cost structure that starts at $0 API spend.">
+  <meta name="author" content="24h_pi_lab">
+  <meta name="theme-color" content="#0B1D2A">
+  <link rel="canonical" href="https://24h-pi-lab.github.io/blog/pi-5-24-7-cron-ai-digest.html">
+  <link rel="icon" type="image/png" href="/assets/avatar-v1.png">
+  <link rel="apple-touch-icon" href="/assets/avatar-v1.png">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="24h.pi.lab">
+  <meta property="og:title" content="Running a 24/7 AI news digest on a Raspberry Pi 5 with cron">
+  <meta property="og:description" content="A ~$100–150 box, a 225-line Python script with no dependencies, and a cost structure that starts at $0 API spend.">
+  <meta property="og:url" content="https://24h-pi-lab.github.io/blog/pi-5-24-7-cron-ai-digest.html">
+  <meta property="og:image" content="https://24h-pi-lab.github.io/assets/cover-en.png">
+  <meta property="article:published_time" content="2026-12-28">
+  <meta property="article:author" content="24h_pi_lab">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Running a 24/7 AI news digest on a Raspberry Pi 5 with cron">
+  <meta name="twitter:description" content="225 lines of stdlib Python, cron at 07:00, Discord webhook, $0 API option.">
+  <meta name="twitter:image" content="https://24h-pi-lab.github.io/assets/cover-en.png">
+  <link rel="stylesheet" href="/assets/style.css">
+  <!-- Google AdSense: paste the AdSense script here once the site is approved. Not configured yet. -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "headline": "Running a 24/7 AI news digest on a Raspberry Pi 5 with cron",
+    "description": "How a Raspberry Pi 5 + SSD runs a 07:00 AI news digest with a 225-line Python script (standard library only), Discord webhook, cron, and a cost structure that starts at $0 API spend.",
+    "datePublished": "2026-12-28",
+    "dateModified": "2026-12-28",
+    "inLanguage": "en",
+    "author": { "@type": "Organization", "name": "24h_pi_lab", "url": "https://24h-pi-lab.github.io/about/" },
+    "publisher": {
+      "@type": "Organization",
+      "name": "24h_pi_lab",
+      "logo": { "@type": "ImageObject", "url": "https://24h-pi-lab.github.io/assets/avatar-v1.png" }
+    },
+    "mainEntityOfPage": "https://24h-pi-lab.github.io/blog/pi-5-24-7-cron-ai-digest.html",
+    "image": "https://24h-pi-lab.github.io/assets/cover-en.png"
+  }
+  </script>
+  <script src="/assets/site.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="/" aria-label="24h.pi.lab home">
+      <span class="brand-mark">24h</span>
+      <span class="brand-text"><span class="brand-name">24h_pi_lab</span><span class="brand-domain">24h.pi.lab</span></span>
+    </a>
+    <button class="nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="site-nav" data-nav-toggle>
+      <span></span><span></span><span></span>
+    </button>
+    <nav class="site-nav" id="site-nav" data-nav aria-label="Main">
+      <a href="/sample/">Free sample</a>
+      <a href="/blog/" aria-current="page">Blog</a>
+      <a href="/gear/">Gear</a>
+      <a href="/about/">About</a>
+      <a class="btn btn-primary btn-sm nav-cta" href="https://lab24h.gumroad.com/l/uybkzi" target="_blank" rel="noopener">Get the guide — $9</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="page-hero">
+    <div class="container container-narrow">
+      <div class="breadcrumb"><a href="/">Home</a> / <a href="/blog/">Blog</a> / Lab #1</div>
+      <div class="kicker">LAB LOG · RASPBERRY PI 5 · PYTHON · CRON</div>
+      <h1>Running a 24/7 AI news digest on a Raspberry Pi 5 with cron</h1>
+      <p class="lead">A roughly $100–150 box, a 225-line Python script with no dependencies, and a cost structure that starts at $0 of API spend. This is the full build of Lab #1 — the code, the cron line, the failure modes, and what it costs to leave on all day.</p>
+      <div class="meta-row">
+        <span>By 24h_pi_lab</span>
+        <span>Published Dec 28, 2026</span>
+        <span>~11 min read</span>
+        <span>Lab #1 · Setup Guide v1 companion</span>
+      </div>
+    </div>
+  </section>
+
+  <article class="article-body">
+    <div class="table-of-contents">
+      <div class="toc-title">On this page</div>
+      <ol>
+        <li><a href="#why-pi">Why a Raspberry Pi instead of a Mac mini (or a cloud function)</a></li>
+        <li><a href="#what-it-does">What the job actually does</a></li>
+        <li><a href="#hardware">The hardware — and why an SSD</a></li>
+        <li><a href="#script">The script: 225 lines, standard library only</a></li>
+        <li><a href="#env">The .env file: seven variables</a></li>
+        <li><a href="#cron">Cron at 07:00 — and the line that makes it work</a></li>
+        <li><a href="#failures">Four failure modes that actually bite</a></li>
+        <li><a href="#cost">What it costs: $0 API option vs. a low-cost API</a></li>
+        <li><a href="#limits">What it does not do</a></li>
+        <li><a href="#next">What I'd build next (and the blind spot I have now)</a></li>
+      </ol>
+    </div>
+
+    <h2 id="why-pi">1. Why a Raspberry Pi instead of a Mac mini (or a cloud function)</h2>
+    <p>The first version of this idea was not clever. I wanted a small thing that tells me the AI news every morning without me opening ten tabs, and I wanted it to run on hardware that costs about as much as a family dinner instead of a Mac mini that costs several times more.</p>
+    <p>A Raspberry Pi 5 plus an SSD lands roughly in the <strong>$100–150</strong> range for a full kit (prices vary by configuration, date, and store — check at checkout). It draws about <strong>3–5 watts</strong>, so leaving it on around the clock is cheap. A cloud function would also be close to free at this volume, but then the whole experiment lives in someone else's console, with billing alerts and cold starts. On a Pi, the box sits on my desk, the logs are text files I can <code>tail</code>, and the failure mode is a channel that stays quiet.</p>
+    <p>One thing to get out of the way early: <strong>a Raspberry Pi is not a money printer.</strong> It's a 24/7 caretaker. It wakes at a fixed time, calls an API, and reports back. Whatever value it creates comes from the records and templates you build around that loop — not from the board itself. Everything in this post is written with that framing.</p>
+
+    <h2 id="what-it-does">2. What the job actually does</h2>
+    <p>Lab #1 is one job, once a day: pull AI/tech headlines from RSS and Atom feeds, filter the titles by keyword, ask an OpenAI-compatible endpoint for a three-line summary, and post one message to a Discord channel through a webhook.</p>
+    <div class="flow" role="img" aria-label="cron 07:00 → news_digest.py → RSS fetch → LLM 3 lines → Discord webhook">
+      <div class="fbox dark"><b>cron 07:00</b>same time daily</div>
+      <div class="arr">→</div>
+      <div class="fbox"><b>news_digest.py</b>Python stdlib · no pip installs</div>
+      <div class="arr">→</div>
+      <div class="fbox"><b>RSS fetch</b>Google News RSS · TechCrunch AI</div>
+      <div class="arr">→</div>
+      <div class="fbox mint"><b>LLM 3 lines</b>optional — no key? 3 headlines instead</div>
+      <div class="arr">→</div>
+      <div class="fbox"><b>Discord webhook</b>1 message · once a day</div>
+    </div>
+    <p>Three design choices make the whole thing survivable:</p>
+    <ul>
+      <li><strong>Secrets come only from the environment.</strong> A <code>.env</code> file is loaded by the cron line itself — not by hand, not from a shell profile.</li>
+      <li><strong>Fallback instead of silence.</strong> If the LLM key is missing or the call fails, the message still goes out with the raw top three headlines, labelled "fallback mode." A quiet channel therefore always means the job itself didn't run.</li>
+      <li><strong>A tiny state file.</strong> <code>state/last_run.json</code> records the date of the last send, so a manual test at 06:30 doesn't make the 07:00 run post twice.</li>
+    </ul>
+
+    <h2 id="hardware">3. The hardware — and why an SSD</h2>
+    <p>The parts list is short: a Raspberry Pi 5 (4GB or 8GB — 8GB if you also want a local model or a database), an NVMe SSD with an M.2 HAT+ or a USB 3.0 SSD, the official Active Cooler, a 27W USB-C power supply matched to the Pi 5 spec, a microSD card just to flash the OS, and a case with room for the HAT. The full table with notes is on the <a href="/gear/">Gear page</a>.</p>
+    <p>Why an SSD and not just a microSD card? Logs, state, and SQLite live on disk and get written every day, forever. An SSD has better write endurance than a microSD card for 24/7 use, and the guide puts <code>logs/</code> and <code>state/</code> on it from day one. Check the mount after install with <code>df -h</code> and <code>lsblk</code>.</p>
+
+    <h2 id="script">4. The script: 225 lines, standard library only</h2>
+    <p>The whole job is one file, <code>news_digest.py</code> — about 225 lines, Python 3.9+, standard library only. There is no <code>pip install</code>, no requirements file, no framework. The full script is in <a href="https://github.com/24h-pi-lab/pi-news-digest" target="_blank" rel="noopener">github.com/24h-pi-lab/pi-news-digest</a> (MIT) and in Appendix C of the guide. Here are the parts worth explaining.</p>
+
+    <h3>Configuration at the top</h3>
+    <div class="code-wrap">
+      <div class="code-bar"><span class="code-label">news_digest.py · constants</span><button class="copy-btn" type="button" data-copy="prev">Copy</button></div>
+<pre class="code">KST = dt.timezone(dt.timedelta(hours=9))
+USER_AGENT = "24h-pi-lab/1.0 (Raspberry Pi news digest)"
+STATE_PATH = Path(os.environ.get("STATE_PATH", "state/last_run.json"))
+DEFAULT_FEEDS = [
+    "https://news.google.com/rss/search?q=AI&amp;hl=en-US&amp;gl=US&amp;ceid=US:en",
+    "https://techcrunch.com/category/artificial-intelligence/feed/",
+]
+DEFAULT_KEYWORDS = "AI,artificial intelligence,ChatGPT,OpenAI,Claude,Gemini,LLM,Anthropic"</pre>
+    </div>
+    <p>Both feeds and keywords can be overridden from the environment. If a feed is down, the script prints a warning to stderr and moves to the next one instead of crashing the run.</p>
+
+    <h3>Fetching and filtering</h3>
+    <p><code>fetch_headlines()</code> parses RSS and Atom with <code>xml.etree.ElementTree</code>, strips HTML tags and entities, de-duplicates titles in a <code>set</code>, and stops after ten matches. Each request has a 20-second timeout. One detail I like: short ASCII keywords like "AI" must match a whole word — otherwise "said", "email", and "detail" would all be news about artificial intelligence.</p>
+    <div class="code-wrap">
+      <div class="code-bar"><span class="code-label">news_digest.py · title_matches()</span><button class="copy-btn" type="button" data-copy="prev">Copy</button></div>
+<pre class="code">def title_matches(title, keywords):
+    """Short ASCII keywords like 'AI' must match a whole word (so 'said' doesn't hit)."""
+    low = title.lower()
+    for k in keywords:
+        kl = k.lower()
+        if kl.isascii() and kl.isalnum() and len(kl) &lt;= 3:
+            if re.search(rf"(?&lt;![a-z0-9]){re.escape(kl)}(?![a-z0-9])", low):
+                return True
+        elif kl in low:
+            return True
+    return False</pre>
+    </div>
+
+    <h3>Summarizing with an LLM — or not</h3>
+    <p><code>summarize_with_llm()</code> sends the first eight headlines to any OpenAI-compatible <code>chat/completions</code> endpoint with <code>temperature: 0.3</code> and <code>max_tokens: 300</code>. It asks for exactly three lines ("1. …", "2. …", "3. …") and validates the answer with a regex before using it. Anything unexpected — no key, an HTTP error, a model that ignores the format — returns <code>None</code>, and the caller quietly falls back to raw headlines.</p>
+    <div class="code-wrap">
+      <div class="code-bar"><span class="code-label">news_digest.py · payload</span><button class="copy-btn" type="button" data-copy="prev">Copy</button></div>
+<pre class="code">payload = {
+    "model": model,
+    "messages": [{"role": "user", "content": prompt}],
+    "temperature": 0.3,
+    "max_tokens": 300,
+}
+...
+text = data["choices"][0]["message"]["content"].strip()
+picked = [
+    ln.strip() for ln in text.splitlines()
+    if re.match(r"^\s*[123][.)]\s+", ln)
+]
+if len(picked) &gt;= 3:
+    return picked[:3]</pre>
+    </div>
+
+    <h3>One message, one day, no duplicate posts</h3>
+    <p>Before sending, <code>main()</code> checks <code>already_sent_today()</code>; after a successful webhook call, <code>mark_sent()</code> writes <code>{"last_date": "YYYY-MM-DD", "sent_at": "…"}</code> to the state file. If the webhook fails, the state is not updated, so the next run tries again. <code>send_discord()</code> also sets <code>allowed_mentions: {"parse": []}</code> — a headline can't accidentally ping <code>@everyone</code> in your server.</p>
+    <p>Two flags keep manual testing safe: <code>--dry-run</code> prints the exact message and sends nothing; <code>--force</code> sends again even if today's message already went out. Exit codes are simple: <code>0</code> OK, <code>1</code> no news or webhook failure, <code>2</code> missing webhook URL.</p>
+
+    <h2 id="env">5. The .env file: seven variables</h2>
+    <p>Real keys and webhook URLs live only in <code>.env</code> — never in docs, screenshots, or chat. <code>chmod 600</code> it. If a value contains <code>&amp;</code> (Google News URLs do), wrap the whole value in double quotes or the shell will cut it off at the ampersand.</p>
+    <div class="code-wrap">
+      <div class="code-bar"><span class="code-label">.env</span><button class="copy-btn" type="button" data-copy="prev">Copy</button></div>
+<pre class="code">cd ~/24h-pi-lab &amp;&amp; mkdir -p logs state &amp;&amp; chmod 700 ~/24h-pi-lab
+
+DISCORD_WEBHOOK_URL="https://discord.com/api/webhooks/REPLACE_ME/REPLACE_ME"
+RSS_FEEDS="https://news.google.com/rss/search?q=AI&amp;hl=en-US&amp;gl=US&amp;ceid=US:en https://techcrunch.com/category/artificial-intelligence/feed/"
+NEWS_KEYWORDS="AI,artificial intelligence,ChatGPT,OpenAI,Claude,Gemini,LLM,Anthropic"
+# Optional — without these the script runs in 3-headline fallback mode
+LLM_API_URL="https://api.openai.com/v1/chat/completions"
+LLM_API_KEY="REPLACE_ME"
+LLM_MODEL="gpt-4o-mini"
+
+chmod 600 ~/24h-pi-lab/.env</pre>
+    </div>
+    <div class="table-wrap">
+      <table class="data compact">
+        <thead><tr><th style="width:30%">Variable</th><th style="width:14%">Needed</th><th>What it does</th></tr></thead>
+        <tbody>
+          <tr><td class="k">DISCORD_WEBHOOK_URL</td><td>required</td><td>Webhook URL of the alert channel — a secret</td></tr>
+          <tr><td class="k">RSS_FEEDS</td><td>optional</td><td>Space-separated RSS/Atom feed URLs</td></tr>
+          <tr><td class="k">NEWS_KEYWORDS</td><td>optional</td><td>Comma-separated keywords (short ASCII ones match whole words)</td></tr>
+          <tr><td class="k">LLM_API_URL</td><td>optional</td><td>OpenAI-compatible chat/completions endpoint</td></tr>
+          <tr><td class="k">LLM_API_KEY</td><td>optional</td><td>Without it: 3-headline fallback mode</td></tr>
+          <tr><td class="k">LLM_MODEL</td><td>optional</td><td>Model name, e.g. gpt-4o-mini</td></tr>
+          <tr><td class="k">STATE_PATH</td><td>optional</td><td>Once-a-day record path (default state/last_run.json)</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>To make a Discord webhook: open the channel → gear icon <strong>Edit Channel</strong> → <strong>Integrations → Webhooks → New Webhook</strong> → name it → <strong>Copy Webhook URL</strong>. Anyone with that URL can post in the channel, so treat it like a password: never screenshot it, and recreate it if it leaks.</p>
+
+    <h2 id="cron">6. Cron at 07:00 — and the line that makes it work</h2>
+    <p>Cron does not load your shell profile. An API key that works when you run the script by hand can be silently missing at 07:00. The fix is to source <code>.env</code> inside the cron command itself, with absolute paths and a <code>cd</code> first.</p>
+    <div class="code-wrap">
+      <div class="code-bar"><span class="code-label">terminal · timezone + cron</span><button class="copy-btn" type="button" data-copy="prev">Copy</button></div>
+<pre class="code">sudo timedatectl set-timezone Asia/Seoul
+timedatectl | grep "Time zone"     # → Asia/Seoul, date → KST
+python3 -m py_compile news_digest.py &amp;&amp; echo "syntax OK"
+
+crontab -e   # add this one line
+0 7 * * * cd /home/pi/24h-pi-lab &amp;&amp; mkdir -p logs state &amp;&amp; set -a &amp;&amp; . ./.env &amp;&amp; set +a &amp;&amp; /usr/bin/python3 news_digest.py &gt;&gt; logs/digest.log 2&gt;&amp;1
+
+# Manual check: preview (sends nothing) → one real send → arrives at 07:00 tomorrow
+set -a; . ./.env; set +a
+python3 news_digest.py --dry-run
+python3 news_digest.py</pre>
+    </div>
+    <p>Three things about that line: <code>set -a</code> exports every variable the file defines; <code>. ./.env</code> loads it after the <code>cd</code>; and <code>2&gt;&amp;1</code> sends stderr into <code>logs/digest.log</code> so warnings about a dead feed are still there tomorrow. Set the timezone first — cron uses the system timezone, not whatever you think it is.</p>
+    <p>Prefer a systemd timer to cron? It works fine as long as you set <code>WorkingDirectory</code> and <code>EnvironmentFile=</code> in the unit. Cron is fewer lines for one job a day.</p>
+
+    <h2 id="failures">7. Four failure modes that actually bite</h2>
+    <ol>
+      <li><strong>Nothing arrives at 07:00.</strong> Check <code>date</code> and <code>timedatectl</code> first. The script prints times in KST (Asia/Seoul), and the cron schedule follows the system timezone. <code>sudo timedatectl set-timezone Asia/Seoul</code> (or your zone) fixes it.</li>
+      <li><strong>Cron runs, but the log is empty or the run fails on a missing key.</strong> Cron can't read <code>.env</code> unless you source it in the command. Use absolute paths and keep <code>set -a &amp;&amp; . ./.env &amp;&amp; set +a</code>.</li>
+      <li><strong><code>RSS_FEEDS</code> gets cut off.</strong> An unquoted <code>&amp;</code> in <code>.env</code> breaks the value. Wrap the whole value in <code>"..."</code>.</li>
+      <li><strong>A warning shows up in the log but the message still arrives.</strong> That's the LLM call failing and falling back to raw headlines — check the key, model name, and quota, then run once with <code>--force</code>. If nothing arrives at all, check the webhook URL with <code>--dry-run</code> text and a manual run.</li>
+    </ol>
+    <p>And keep a <code>failures.md</code>: append one block per failure — tried, expected, actual (raw error), cause guess, fix — and never delete it. It is the part of the setup nobody sells, and the most useful page after the first month.</p>
+
+    <h2 id="cost">8. What it costs: $0 API option vs. a low-cost API</h2>
+    <p>This is the part people ask about, so here is the whole bill with the numbers tagged as Measured, Estimate, or Planned. Prices change — the amounts on your own checkout and provider pages are the real ones.</p>
+    <div class="table-wrap">
+      <table class="data">
+        <thead><tr><th style="width:24%">Item</th><th style="width:22%">Cost</th><th>Notes</th></tr></thead>
+        <tbody>
+          <tr><td class="k">Raspberry Pi 5 + SSD kit</td><td>Roughly $100–150 <span class="badge badge-est">Estimate</span></td><td>One-time hardware cost — varies by RAM, SSD, and store. Check at checkout.</td></tr>
+          <tr><td class="k">Electricity</td><td>~$0.40–0.75 / month <span class="badge badge-est">Estimate</span></td><td>3–5 W × 24 h × 30 days = 2.2–3.6 kWh. Multiply by your own rate (e.g. $0.15/kWh → $0.54 at 5 W).</td></tr>
+          <tr><td class="k">Hosting</td><td><strong>$0</strong></td><td>It runs at home on the Pi. No server, no database service, no telemetry.</td></tr>
+          <tr><td class="k">Discord</td><td><strong>$0</strong></td><td>Free personal server + one webhook.</td></tr>
+          <tr><td class="k">LLM API — Option A: no key</td><td><strong>$0</strong></td><td>Fallback mode sends the top 3 raw headlines. The job still runs every day; only the summarization is skipped.</td></tr>
+          <tr><td class="k">LLM API — Option B: low-cost API</td><td>Usage-based — a fraction of a cent to a few cents a day <span class="badge badge-est">Estimate</span></td><td>One call per day: up to 8 headlines in (~600–900 tokens), 3 lines out (≤ 300 max_tokens). Depends on the model and provider — check current pricing. Some providers offer free tiers with limits.</td></tr>
+          <tr><td class="k">LLM API — Option C: a local OpenAI-compatible server</td><td><strong>$0</strong> in API fees</td><td>Point <code>LLM_API_URL</code> at a local OpenAI-compatible endpoint on your network. You pay in RAM and power, not per token.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>The important point: the $0 path is a first-class mode, not a degraded one. You can run the whole thing for a week without an API key, see what the raw-headline message looks like in your channel, and only add an LLM when you know you want the summary.</p>
+
+    <h2 id="limits">9. What it does not do</h2>
+    <ul>
+      <li>No web UI, no database, no multi-user support, no telemetry, no retry queue.</li>
+      <li>No investment decisions and no trading — the message is a news digest, nothing else.</li>
+      <li>No automatic posting to public feeds. It sends one webhook message to your own channel.</li>
+      <li>No "set it and forget it forever" promise: a cron job that never starts is silent unless something watches it (see below).</li>
+    </ul>
+
+    <h2 id="next">10. What I'd build next (and the blind spot I have now)</h2>
+    <p>Two things I'd like to solve next, both still <span class="badge badge-plan">Planned</span>, not built:</p>
+    <ul>
+      <li><strong>The "job didn't run at all" blind spot.</strong> Right now I only learn about failures the script itself reports. A dead-man's switch — an external service that alerts if it has not seen a daily ping, or a simple second cron line that checks the state file's date — would cover the case where the Pi is off or cron never fired.</li>
+      <li><strong>An archive.</strong> The message is ephemeral in Discord. Writing each day's three lines into a local SQLite file or a Markdown log would make a year of digests searchable, without any new infrastructure.</li>
+    </ul>
+    <p>If you've been running something similar: how do you alert on a nightly cron job that never started? And would you default to a systemd timer over cron for this? I'm collecting answers.</p>
+
+    <hr>
+
+    <p>Everything in this post is the free part of the build. Read the exact same tables in the <a href="/sample/">free sample chapter</a> (Part 1 &amp; 2 of the guide), see the parts on the <a href="/gear/">Gear page</a>, or clone the script at <a href="https://github.com/24h-pi-lab/pi-news-digest" target="_blank" rel="noopener">github.com/24h-pi-lab/pi-news-digest</a>.</p>
+    <p>The full 22-page PDF continues with the 4-role AI workflow, the Discord workspace, Gumroad fees and payouts, 29-case research, six copy-paste prompts, and the 7-day checklist.</p>
+    <p><strong>Guide: <a href="https://lab24h.gumroad.com/l/uybkzi" target="_blank" rel="noopener">https://lab24h.gumroad.com/l/uybkzi</a></strong></p>
+
+    <div class="post-foot">
+      <p><strong>Disclosure &amp; notes.</strong> Written by 24h_pi_lab. The script was written with an AI assistant as a pair programmer and reviewed and tested before publishing; the summarization step itself calls an LLM API. Numbers are tagged Measured / Estimate / Planned — no income or results are guaranteed. Outbound product links may become affiliate links and will be marked on the <a href="/gear/">Gear page</a>. See the <a href="/privacy/">Privacy Policy</a>.</p>
+      <p><a href="/blog/">← All posts</a> · <a href="/about/">About 24h_pi_lab</a> · <a href="/contact/">Contact</a></p>
+    </div>
+  </article>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="/"><span class="brand-mark">24h</span><span class="brand-text"><span class="brand-name">24h_pi_lab</span><span class="brand-domain">24h.pi.lab</span></span></a>
+        <p>A standalone lab: one Raspberry Pi 5 + SSD, a 24/7 caretaker, and the records from building it.</p>
+      </div>
+      <div class="footer-col">
+        <h3>Explore</h3>
+        <ul>
+          <li><a href="/sample/">Free sample chapter</a></li>
+          <li><a href="/blog/">Blog</a></li>
+          <li><a href="/gear/">Gear list</a></li>
+          <li><a href="https://github.com/24h-pi-lab/pi-news-digest" target="_blank" rel="noopener">Free script (GitHub)</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h3>Guide</h3>
+        <ul>
+          <li><a href="https://lab24h.gumroad.com/l/uybkzi" target="_blank" rel="noopener">English Edition — $9</a></li>
+          <li><a href="https://lab24h.gumroad.com/l/24h-pi-lab-ai-team-setup-kr-v1" target="_blank" rel="noopener">Korean Edition — ₩12,000</a></li>
+          <li><a href="/about/">About</a></li>
+          <li><a href="/contact/">Contact</a></li>
+          <li><a href="/privacy/">Privacy policy</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h3>Follow</h3>
+        <ul>
+          <li><a href="https://www.youtube.com/@24h_pi_lab" target="_blank" rel="noopener">YouTube · @24h_pi_lab</a></li>
+          <li><a href="https://www.threads.com/@24h.pi.lab" target="_blank" rel="noopener">Threads · @24h.pi.lab</a></li>
+          <li><a href="https://www.instagram.com/24h.pi.lab/" target="_blank" rel="noopener">Instagram · @24h.pi.lab</a></li>
+          <li><a href="https://litt.ly/24h.pi.lab" target="_blank" rel="noopener">Littly · litt.ly/24h.pi.lab</a></li>
+          <li><a href="https://github.com/24h-pi-lab" target="_blank" rel="noopener">GitHub · 24h-pi-lab</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div>© 2026 24h_pi_lab · 24h.pi.lab</div>
+      <div class="legal">No income or results are guaranteed. Numbers are tagged Measured / Estimate / Self-reported (unverified). Outbound product links may become affiliate links and will be marked on the Gear page; advertising, when enabled, is served by Google AdSense — see the <a href="/privacy/">Privacy Policy</a>.</div>
+    </div>
+  </div>
+</footer>
+</body>
+</html>
