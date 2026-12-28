@@ -1,0 +1,505 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Free sample chapter — Role separation &amp; Raspberry Pi 5 starter kit | 24h.pi.lab</title>
+  <meta name="description" content="Read Part 1 and Part 2 of The 24/7 AI Team & Raspberry Pi Lab — Setup Guide v1 for free: the four-role table, the two-pass rule, a 10-point review checklist, the Raspberry Pi 5 + SSD parts list, Lab #1 setup, .env, cron, and the failure log. No sign-up.">
+  <meta name="author" content="24h_pi_lab">
+  <meta name="theme-color" content="#0B1D2A">
+  <link rel="canonical" href="https://24h-pi-lab.github.io/sample/">
+  <link rel="icon" type="image/png" href="/assets/avatar-v1.png">
+  <link rel="apple-touch-icon" href="/assets/avatar-v1.png">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="24h.pi.lab">
+  <meta property="og:title" content="Free sample chapter — Role separation & Raspberry Pi 5 starter kit">
+  <meta property="og:description" content="Part 1 & 2 of the 22-page setup guide, free in your browser. Four roles, the two-pass rule, 10-point review, the Pi 5 + SSD starter kit, and Lab #1.">
+  <meta property="og:url" content="https://24h-pi-lab.github.io/sample/">
+  <meta property="og:image" content="https://24h-pi-lab.github.io/assets/cover-en.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="/assets/style.css">
+  <!-- Google AdSense: paste the AdSense script here once the site is approved. Not configured yet. -->
+  <script src="/assets/site.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="/" aria-label="24h.pi.lab home">
+      <span class="brand-mark">24h</span>
+      <span class="brand-text"><span class="brand-name">24h_pi_lab</span><span class="brand-domain">24h.pi.lab</span></span>
+    </a>
+    <button class="nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="site-nav" data-nav-toggle>
+      <span></span><span></span><span></span>
+    </button>
+    <nav class="site-nav" id="site-nav" data-nav aria-label="Main">
+      <a href="/sample/" aria-current="page">Free sample</a>
+      <a href="/blog/">Blog</a>
+      <a href="/gear/">Gear</a>
+      <a href="/about/">About</a>
+      <a class="btn btn-primary btn-sm nav-cta" href="https://lab24h.gumroad.com/l/uybkzi" target="_blank" rel="noopener">Get the guide — $9</a>
+    </nav>
+  </div>
+</header>
+
+<div class="sample-toc" aria-label="On this page">
+  <div class="container">
+    <a href="#part1">Part 1 · Role separation</a>
+    <a href="#four-roles">1-1 Four roles</a>
+    <a href="#two-pass">1-2 Two-pass rule</a>
+    <a href="#ten-points">1-3 10-point review</a>
+    <a href="#number-report">1-4 4-line report</a>
+    <a href="#rhythm">1-5 Check rhythm</a>
+    <a href="#part2">Part 2 · Pi 5 starter kit</a>
+    <a href="#parts">2-1 Parts</a>
+    <a href="#steps">2-2 Step 0–5</a>
+    <a href="#lab1">2-3 Lab #1</a>
+    <a href="#failures">2-4 Failures</a>
+    <a href="#full-guide" style="color:var(--mint)">Get the full guide →</a>
+  </div>
+</div>
+
+<main id="main">
+
+  <section class="page-hero">
+    <div class="container container-narrow">
+      <div class="breadcrumb"><a href="/">Home</a> / Free sample</div>
+      <div class="kicker">FREE SAMPLE · SETUP GUIDE v1 · ENGLISH EDITION</div>
+      <h1>Read Part 1 &amp; 2 of the setup guide — free.</h1>
+      <p class="lead">These are the working checklists from <strong>Part 1</strong> and <strong>Part 2</strong> of <em>The 24/7 AI Team &amp; Raspberry Pi Lab — Setup Guide v1</em> (22-page A4 PDF). No sign-up, no email — read it, copy it, run it.</p>
+      <div class="meta-row">
+        <span>📄 Excerpt from the 22-page guide · v1.0 (Dec 20, 2026)</span>
+        <span>🔓 Open in the browser · free</span>
+        <span>⌨️ Copy buttons on every command</span>
+      </div>
+      <div class="korean-note">
+        🇰🇷 이 페이지는 영어판 세팅 가이드 v1의 <strong>Part 1·2 무료 발췌</strong>입니다. 같은 내용이 담긴 <a href="https://lab24h.gumroad.com/l/24h-pi-lab-ai-team-setup-kr-v1" target="_blank" rel="noopener">한국어판 전체 가이드(22쪽, ₩12,000)</a>도 있습니다. 가입 없이 샘플부터 먼저 읽어 보세요.
+      </div>
+    </div>
+  </section>
+
+  <article class="article container container-narrow" style="padding-top:1.5rem;padding-bottom:2rem">
+
+    <!-- ================= PART 1 ================= -->
+    <section id="part1">
+      <div class="part-banner">
+        <div>
+          <div class="kicker">PART 1 · ROLE SEPARATION</div>
+          <h2>Why a solo AI session doesn't make money</h2>
+          <p>Ask the same session that wrote the draft to approve it, and the AI won't think again — it will defend what it just wrote. Split the roles and put the reviewer on the other side.</p>
+        </div>
+        <div class="ph-num" aria-hidden="true">01</div>
+      </div>
+
+      <p class="lead">Ask one AI "is this good?" and the answer is usually "it's great." If the same session writes the draft and then passes judgment on it, the review does no new work — it just defends the text it produced a minute ago. In a public interview, Anthropic's Claude engineering lead said letting a session grade its own work is still risky (Oct 20, 2026 video · case #014). What you need isn't several models. It's <strong>one AI rotating through roles, each one leaving its own record</strong>.</p>
+
+      <div class="callout callout-dark">
+        <div class="ttl">The one-line rule</div>
+        Separate the session that makes from the session that breaks. A review starts with <strong>"prove this is wrong"</strong> — not "looks good."
+      </div>
+
+      <h2 class="sec" id="four-roles"><span class="k">1-1</span> Four roles — plan · review · publish · human sign-off</h2>
+      <div class="table-wrap">
+        <table class="data">
+          <thead>
+            <tr>
+              <th style="width:16%">Role</th>
+              <th style="width:16%">Who · when</th>
+              <th style="width:24%">Does</th>
+              <th style="width:20%">Never does</th>
+              <th style="width:24%">Artifact left behind</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="k">① Plan / create</td>
+              <td>Me, or the AI in "maker mode"</td>
+              <td>Outline, draft, PDF, copy, images, code — <strong>one version (v1) only</strong></td>
+              <td>Rewriting the same thing twice · declaring itself "passed"</td>
+              <td>Draft file + 3 lines of changes + 3 review questions</td>
+            </tr>
+            <tr>
+              <td class="k">② Review <span class="small muted">(adversarial check)</span></td>
+              <td>AI in "review mode", or a new session · different AI</td>
+              <td>Facts, banned words, 10-point quality check — "prove this is wrong"</td>
+              <td>Adding new content · changing taste · rewriting sentences</td>
+              <td>Checklist table (item · pass/reject) + up to 3 numbered rejections</td>
+            </tr>
+            <tr>
+              <td class="k">③ Publish / upload</td>
+              <td>AI (script)</td>
+              <td>Discord upload · product draft listing · scheduling posts</td>
+              <td><strong>Clicking the final public button</strong> · payment and terms decisions</td>
+              <td>Message ID · HTTP 200 · SHA-256 · read-back record</td>
+            </tr>
+            <tr>
+              <td class="k">④ Human sign-off</td>
+              <td>Me (human)</td>
+              <td>Price · payment · refunds/terms · business registration · public posts · replies/DMs</td>
+              <td>Writing the draft</td>
+              <td>One-line verdict ("approved" / "fix: ○○")</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="table-scroll-hint">↔ Scroll the table sideways on a small screen.</p>
+
+      <div class="callout">
+        <div class="ttl">Why role ④ sits alone at the end</div>
+        Payments, public posts, and legal calls can't be undone. The AI prepares the numbers and options; a human presses the last button. That one boundary is what separates "the AI went and earned money on its own" from "the AI prepared the work and I approved it."
+      </div>
+
+      <h2 class="sec" id="two-pass"><span class="k">1-2</span> The two-pass rule — how to stop endless review and burned tokens</h2>
+      <div class="flow" role="img" aria-label="Draft v1 → Review: 10 items → Revision v2 → Final">
+        <div class="fbox"><b>Draft v1</b>Maker mode · one version only</div>
+        <div class="arr">→</div>
+        <div class="fbox mint"><b>Review: 10 items</b>Other session · "prove this is wrong"</div>
+        <div class="arr">→</div>
+        <div class="fbox"><b>Revision v2</b>Numbered rejections only · confirm each is closed</div>
+        <div class="arr">→</div>
+        <div class="fbox dark"><b>Final</b>No rejections → human sign-off</div>
+      </div>
+
+      <div class="rule-list">
+        <div class="rule-item"><div class="rn">1</div><div><div class="rt">Two passes, max</div><div class="rd">Draft v1 → review → revision v2 → final. If what's left after pass 2 is typos or style preference, ship it and note it in one line under "known limits." Never loop on the same item 3+ times.</div></div></div>
+        <div class="rule-item"><div class="rn">2</div><div><div class="rt">No repeated complaints</div><div class="rd">Number every rejection reason, and in the next round confirm only whether that item is closed. A full re-review is not allowed.</div></div></div>
+        <div class="rule-item"><div class="rn">3</div><div><div class="rt">Freeze the review scope</div><div class="rd">Look only at what changed, plus the 10 items. If a new idea shows up, don't act on it — add it to the "next product candidates" list.</div></div></div>
+        <div class="rule-item"><div class="rn">4</div><div><div class="rt">No decision? Park it</div><div class="rd">If something isn't settled within 30 minutes, mark it "parked" and move on to the next unblocked task.</div></div></div>
+        <div class="rule-item"><div class="rn">5</div><div><div class="rt">Put a round number on everything</div><div class="rd">Tag every artifact and report with a round — <code>20261220_○○_v1</code> → <code>v2</code>. Re-review only what changed.</div></div></div>
+      </div>
+
+      <h2 class="sec" id="ten-points"><span class="k">1-3</span> The 10-point review checklist — the table the other side fills in</h2>
+      <div class="table-wrap">
+        <table class="data compact">
+          <thead>
+            <tr><th class="c" style="width:4%">#</th><th style="width:18%">Item</th><th>Standard</th><th class="c" style="width:4%">#</th><th style="width:18%">Item</th><th>Standard</th></tr>
+          </thead>
+          <tbody>
+            <tr><td class="c k">1</td><td class="k">Banned words</td><td>Other accounts or brands named: <strong>0</strong></td><td class="c k">6</td><td class="k">Personal data</td><td>Email · webhook URL · API key · bank · phone: <strong>0</strong></td></tr>
+            <tr><td class="c k">2</td><td class="k">Revenue hype</td><td>"guaranteed · risk-free · $X/month" 0 · no investment solicitation</td><td class="c k">7</td><td class="k">Disclosures</td><td>Market experiment → "information only, not investment advice" / affiliate link → 1-line disclosure</td></tr>
+            <tr><td class="c k">3</td><td class="k">Number sources</td><td>Every number has a source and date — Measured / Estimate / Planned</td><td class="c k">8</td><td class="k">CTA</td><td><strong>Exactly 1</strong></td></tr>
+            <tr><td class="c k">4</td><td class="k">Link placement</td><td>URLs in the body: <strong>0</strong> (pinned comment · second post · profile only)</td><td class="c k">9</td><td class="k">Brand voice</td><td>24h_pi_lab only · open process · failures included</td></tr>
+            <tr><td class="c k">5</td><td class="k">Blanks</td><td><strong>0 [TBD]</strong> — can't fill it? mark Planned</td><td class="c k">10</td><td class="k">Version</td><td>Round number (v1 → v2) · only changed parts re-reviewed</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2 class="sec" id="number-report"><span class="k">1-4</span> The 4-line number report — the fixed format for every report</h2>
+      <div class="code-wrap">
+        <div class="code-bar"><span class="code-label">report · fixed format</span><button class="copy-btn" type="button" data-copy="prev">Copy</button></div>
+<pre class="code">[D2-01] Report
+1. Done today: [1 artifact + file path]
+2. Numbers: [1-3 measured — posts · views · saves · comments · clicks · sales · revenue (write 0 too)]
+3. Blocked: [none, or one line]
+4. Next: [one next action — who]
+&gt; Decision needed: [one thing for the human to pick / none]</pre>
+      </div>
+      <div class="card">
+        <h3>Only three rules</h3>
+        <p class="muted">· Opinion: <strong>0 lines</strong>. The numbers say whether it went well.<br>
+        · <strong>Write 0 as a number.</strong> Zero sales is "0."<br>
+        · Never drop the last line — <strong>one decision request</strong>. If there's nothing to pick, write "none."</p>
+      </div>
+
+      <h2 class="sec" id="rhythm"><span class="k">1-5</span> Check rhythm — 3 min · 5 min · 20 min</h2>
+      <div class="table-wrap">
+        <table class="data compact">
+          <thead><tr><th style="width:16%">Rhythm</th><th style="width:22%">When</th><th>What</th><th style="width:12%">Time</th></tr></thead>
+          <tbody>
+            <tr><td class="k">Daily check</td><td>Morning (start of day)</td><td>Yesterday's output → <strong>today's one task</strong> · tick the box [ ]→[x]</td><td>3 min</td></tr>
+            <tr><td class="k">After posting</td><td>Posting + 1 hour</td><td>Log one row: views · saves · comments · clicks</td><td>5 min</td></tr>
+            <tr><td class="k">Weekly wrap</td><td>Sunday evening</td><td>Update the 7-day table · one retrospective page · <strong>one change for next week</strong></td><td>20 min</td></tr>
+            <tr><td class="k">Cleanup rule</td><td>Missed 2 weeks running</td><td>Move it to the "not doing" list (don't postpone)</td><td>—</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="callout callout-info">
+        <div class="ttl">Chapter 1 checklist — tick as you go</div>
+        <div class="checklist">
+          <label class="chk"><input type="checkbox"><span>All 4 roles show up in the doc</span></label>
+          <label class="chk"><input type="checkbox"><span>Review ran in another session (the other side)</span></label>
+          <label class="chk"><input type="checkbox"><span>Rejection reasons are numbered</span></label>
+          <label class="chk"><input type="checkbox"><span>Finished within 2 passes</span></label>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= PART 2 ================= -->
+    <section id="part2">
+      <div class="part-banner">
+        <div>
+          <div class="kicker">PART 2 · RASPBERRY PI 5 + SSD STARTER KIT v1</div>
+          <h2>Raspberry Pi 5 + SSD starter kit</h2>
+          <p>Build a small 24/7 caretaker without expensive gear — parts and cost, install in order, and Lab #1 every morning at 7:00.</p>
+        </div>
+        <div class="ph-num" aria-hidden="true">02</div>
+      </div>
+
+      <p class="lead">A Raspberry Pi isn't a money printer. It's a <strong>24/7 caretaker</strong> that calls an API at a set time and loops collect → summarize → notify. The income comes from selling the records and templates from that process.</p>
+
+      <div class="compare">
+        <div class="card">
+          <h3>Mac mini (the comparison)</h3>
+          <ul>
+            <li>Several times the price (varies by model and date)</li>
+            <li>High-performance desktop — better for heavy local work</li>
+            <li>Cost and power add up when you leave it on 24/7</li>
+          </ul>
+        </div>
+        <div class="card card-mint">
+          <h3>Raspberry Pi 5 + SSD <span class="badge badge-real">OUR PICK</span></h3>
+          <ul>
+            <li>Roughly $100–150 for a full kit (varies by configuration and date)</li>
+            <li>3–5 W — cheap to leave on around the clock</li>
+            <li>Logs, state, and SQLite live on the SSD — better write endurance than a microSD card</li>
+          </ul>
+        </div>
+      </div>
+      <p class="article-footnote">Prices differ by model, date, exchange rate, and store, so we didn't fix them here. Check the live price at checkout and write it in the table. We chose it not for performance but because <strong>"it is on at the same time every day."</strong> See the <a href="/gear/">Gear page</a> for the parts list.</p>
+
+      <h2 class="sec" id="parts"><span class="k">2-1</span> Parts · cost table — tick what you have, fill prices from checkout</h2>
+      <div class="table-wrap">
+        <table class="data">
+          <thead><tr><th style="width:18%">Part</th><th>Specs · notes</th><th style="width:18%">Price (USD)</th><th class="c" style="width:9%">Have it</th></tr></thead>
+          <tbody>
+            <tr><td class="k">Raspberry Pi 5</td><td>Pick the model (4GB/8GB…) for your workload · active cooler recommended</td><td>at checkout</td><td class="c">☐</td></tr>
+            <tr><td class="k">SSD</td><td>USB SSD or NVMe HAT — for logs, state, and SQLite; better for 24/7 use</td><td>at checkout</td><td class="c">☐</td></tr>
+            <tr><td class="k">Power supply</td><td>USB-C PD adapter matched to the Raspberry Pi 5 spec</td><td>at checkout</td><td class="c">☐</td></tr>
+            <tr><td class="k">OS install media</td><td>microSD card to flash the Raspberry Pi OS image</td><td>at checkout</td><td class="c">☐</td></tr>
+            <tr><td class="k">Case + cooler</td><td>for 24/7 operation</td><td>at checkout</td><td class="c">☐</td></tr>
+            <tr><td class="k">Network</td><td>Wi-Fi on your router, or Ethernet</td><td>existing line</td><td class="c">☐</td></tr>
+            <tr><td class="k">Discord server</td><td>personal server + 1 alert channel (free)</td><td>$0</td><td class="c">☐</td></tr>
+            <tr><td class="k">(Optional) LLM API key</td><td>without it, the script runs in 3-headline fallback mode</td><td>usage-based</td><td class="c">☐</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="article-footnote">Check the SSD mount: <code>df -h</code> · <code>lsblk</code> — keep logs (<code>logs/</code>) and state (<code>state/</code>) in the home directory on the SSD from day one.</p>
+
+      <h2 class="sec" id="steps"><span class="k">2-2</span> Starter kit map, Step 0 to Step 5</h2>
+      <div class="table-wrap">
+        <table class="data">
+          <thead><tr><th style="width:8%">Step</th><th style="width:15%">What</th><th style="width:36%">Do</th><th style="width:18%">Done when</th><th>Evidence to save</th></tr></thead>
+          <tbody>
+            <tr><td class="k">Step 0</td><td class="k">Account · profile · bio</td><td>Handle <code>@24h_pi_lab</code> · name and bio (2 lines) · 4 highlights (lab log · starter kit · open numbers · get the Pi) · connect Threads</td><td>Profile live · connected</td><td>1 profile screenshot</td></tr>
+            <tr><td class="k">Step 1</td><td class="k">One-page simple funnel</td><td>1 free L0 checklist → 1 L1 intro waitlist · exactly 2 links · 0 links in body copy</td><td>Page live · 1 form test</td><td>Landing and confirmation shots</td></tr>
+            <tr><td class="k">Step 2</td><td class="k">Lab #1</td><td>Raspberry Pi 5 + SSD · <strong>cron at 07:00 every day</strong> · Discord webhook alert</td><td>Alert lands at 07:00 · 1 log line</td><td>07:00 alert shot · cron log</td></tr>
+            <tr><td class="k">Step 3</td><td class="k">3 launch posts</td><td>7-second reel (Day 0) · post #0 + carousel · Day 1 lab log — 1 CTA each</td><td>3 posted · replies handled</td><td>Post screenshots · posting table</td></tr>
+            <tr><td class="k">Step 4</td><td class="k">First 7-day review</td><td>7-day number table (write 0 as 0) · 1 retrospective page (1 worked · 1 didn't · 1 change) · 3 posts for next week</td><td>All 7 rows filled</td><td>Metrics CSV · retrospective</td></tr>
+            <tr><td class="k">Step 5</td><td class="k">Evidence → product</td><td>Publish the L0 link · draft the L1 sales page · pass 7 pre-sale checks</td><td>1 test preview of the sales page</td><td>L0 preview · evidence index</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2 class="sec" id="lab1"><span class="k">2-3</span> Lab #1 — 7:00 AM AI news in 3 lines → Discord</h2>
+      <div class="flow" role="img" aria-label="cron 07:00 → news_digest.py → RSS fetch → LLM 3 lines → Discord webhook">
+        <div class="fbox dark"><b>cron 07:00</b>same time daily · Asia/Seoul</div>
+        <div class="arr">→</div>
+        <div class="fbox"><b>news_digest.py</b>Python stdlib · no pip installs</div>
+        <div class="arr">→</div>
+        <div class="fbox"><b>RSS fetch</b>Google News RSS · TechCrunch AI</div>
+        <div class="arr">→</div>
+        <div class="fbox mint"><b>LLM 3 lines</b>optional — no key? 3 headlines instead</div>
+        <div class="arr">→</div>
+        <div class="fbox"><b>Discord webhook</b>1 message · once a day</div>
+      </div>
+
+      <div class="grid-2">
+        <div class="code-wrap">
+          <div class="code-bar"><span class="code-label">folder layout</span><button class="copy-btn" type="button" data-copy="prev">Copy</button></div>
+<pre class="code wrap">/home/pi/24h-pi-lab/
+├── news_digest.py   ← full code in Appendix C (also free on GitHub)
+├── .env             ← chmod 600
+├── logs/            ← digest.log
+└── state/           ← last_run.json
+                       (once-a-day record)</pre>
+        </div>
+        <div class="table-wrap" style="margin-top:0">
+          <table class="data compact">
+            <thead><tr><th style="width:36%">Case</th><th>Result</th></tr></thead>
+            <tbody>
+              <tr><td class="k">LLM key set · OK</td><td>8 headlines → 3-line summary → Discord</td></tr>
+              <tr><td class="k">No key / call failed</td><td>3 headlines as-is → Discord (fallback mode)</td></tr>
+              <tr><td class="k">All RSS feeds failed</td><td>prints <code>[error]</code> · exit code 1</td></tr>
+              <tr><td class="k">Already sent today</td><td><code>[skip]</code> · resend with <code>--force</code> only</td></tr>
+              <tr><td class="k">Webhook failed</td><td>exit code 1 · state not updated → retried next run</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <h3 class="sub">.env — real keys and webhook URLs live in the file only; never in docs, screenshots, or chat</h3>
+      <div class="code-wrap">
+        <div class="code-bar"><span class="code-label">.env</span><button class="copy-btn" type="button" data-copy="prev">Copy</button></div>
+<pre class="code wrap">cd ~/24h-pi-lab &amp;&amp; mkdir -p logs state &amp;&amp; chmod 700 ~/24h-pi-lab
+
+# .env — replace only the REPLACE_ME parts. Quote any value that contains &amp;.
+DISCORD_WEBHOOK_URL="https://discord.com/api/webhooks/REPLACE_ME/REPLACE_ME"
+RSS_FEEDS="https://news.google.com/rss/search?q=AI&amp;hl=en-US&amp;gl=US&amp;ceid=US:en https://techcrunch.com/category/artificial-intelligence/feed/"
+NEWS_KEYWORDS="AI,artificial intelligence,ChatGPT,OpenAI,Claude,Gemini,LLM,Anthropic"
+# Optional — without these the script runs in 3-headline fallback mode
+LLM_API_URL="https://api.openai.com/v1/chat/completions"
+LLM_API_KEY="REPLACE_ME"
+LLM_MODEL="gpt-4o-mini"
+
+chmod 600 ~/24h-pi-lab/.env</pre>
+      </div>
+
+      <h3 class="sub">Make a Discord webhook (1 minute)</h3>
+      <p class="small muted">① Open the channel → gear icon <strong>Edit Channel</strong> → ② <strong>Integrations → Webhooks → New Webhook</strong> → ③ Name it (e.g. 24h_pi_lab lab) → <strong>Copy Webhook URL</strong> → ④ Paste it into <code>DISCORD_WEBHOOK_URL</code> in <code>.env</code>. <strong>Anyone with the webhook URL can post in that channel.</strong> Never screenshot or share it — if it leaks, delete the webhook and make a new one.</p>
+
+      <h3 class="sub">Register cron — 07:00 daily (check the timezone first)</h3>
+      <div class="code-wrap">
+        <div class="code-bar"><span class="code-label">terminal · timezone + cron</span><button class="copy-btn" type="button" data-copy="prev">Copy</button></div>
+<pre class="code wrap">sudo timedatectl set-timezone Asia/Seoul
+timedatectl | grep "Time zone"     # → Asia/Seoul, date → KST
+python3 -m py_compile news_digest.py &amp;&amp; echo "syntax OK"
+
+crontab -e   # add this one line
+0 7 * * * cd /home/pi/24h-pi-lab &amp;&amp; mkdir -p logs state &amp;&amp; set -a &amp;&amp; . ./.env &amp;&amp; set +a &amp;&amp; /usr/bin/python3 news_digest.py &gt;&gt; logs/digest.log 2&gt;&amp;1
+
+# Manual check: preview (sends nothing) → one real send → arrives at 07:00 tomorrow
+set -a; . ./.env; set +a
+python3 news_digest.py --dry-run
+python3 news_digest.py</pre>
+      </div>
+
+      <h2 class="sec" id="failures"><span class="k">2-4</span> Where people get stuck &amp; the failure log (failures.md)</h2>
+      <div class="table-wrap">
+        <table class="data">
+          <thead><tr><th style="width:24%">Symptom</th><th style="width:24%">Check</th><th>Fix</th></tr></thead>
+          <tbody>
+            <tr><td class="k">Nothing at 7:00</td><td><code>date</code>, <code>timedatectl</code></td><td><code>sudo timedatectl set-timezone Asia/Seoul</code></td></tr>
+            <tr><td class="k">cron runs, log is empty</td><td>cron can't read .env</td><td>Check path and <code>. ./.env</code> in the cron line; use absolute paths</td></tr>
+            <tr><td class="k">RSS_FEEDS is cut off</td><td>an <code>&amp;</code> in .env isn't quoted</td><td>Wrap the whole value in <code>"..."</code></td></tr>
+            <tr><td class="k">Nothing in Discord</td><td>webhook typo · channel deleted</td><td>Recreate the webhook, swap it in .env, check the text with <code>--dry-run</code></td></tr>
+            <tr><td class="k">LLM summary warning</td><td>key · model · quota</td><td>It still sends in fallback mode. Check key/model, then <code>--force</code></td></tr>
+            <tr><td class="k">Zero news items</td><td>keywords too narrow</td><td>Leave only <code>AI</code> in <code>NEWS_KEYWORDS</code> to test</td></tr>
+            <tr><td class="k">Garbled characters</td><td>terminal locale</td><td><code>export LANG=C.UTF-8</code> and rerun</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="code-wrap">
+        <div class="code-bar"><span class="code-label">failures.md · template</span><button class="copy-btn" type="button" data-copy="prev">Copy</button></div>
+<pre class="code wrap"># failures.md — never delete; paste the error verbatim
+## [YYYY-MM-DD] [one-line failure name]
+- Tried: what you were trying to do
+- Expected: what you thought would happen
+- Actual: what happened (raw error)
+- Cause (guess):
+- Fixed / next:</pre>
+      </div>
+
+      <div class="callout callout-info">
+        <div class="ttl">Step 2 done checklist — don't move on with a failure unlogged</div>
+        <div class="checklist">
+          <label class="chk"><input type="checkbox"><span><code>python3 --version</code> is 3.9 or newer</span></label>
+          <label class="chk"><input type="checkbox"><span><code>py_compile</code> passes · <code>.env</code> exists · <code>chmod 600</code></span></label>
+          <label class="chk"><input type="checkbox"><span><code>--dry-run</code> → prints 3 lines</span></label>
+          <label class="chk"><input type="checkbox"><span>One real send → "☀️ 7:00 AM AI News in 3 Lines" lands in Discord</span></label>
+          <label class="chk"><input type="checkbox"><span>Run again the same day → <code>[skip]</code> (no duplicate)</span></label>
+          <label class="chk"><input type="checkbox"><span><code>timedatectl</code> → Asia/Seoul · <code>date</code> → KST</span></label>
+          <label class="chk"><input type="checkbox"><span><code>crontab -l</code> shows the one line</span></label>
+          <label class="chk"><input type="checkbox"><span>Next morning: arrives at <strong>07:00 automatically</strong> + <code>logs/digest.log</code> has <code>sent to Discord OK</code></span></label>
+          <label class="chk"><input type="checkbox"><span>Screenshots saved — alert with the time visible · cron log</span></label>
+          <label class="chk"><input type="checkbox"><span>If anything failed, at least 1 entry in <code>failures.md</code></span></label>
+        </div>
+      </div>
+
+      <div class="code-wrap">
+        <div class="code-bar"><span class="code-label">what lands in Discord · example</span><button class="copy-btn" type="button" data-copy="prev">Copy</button></div>
+<pre class="code wrap">☀️ **7:00 AM AI News in 3 Lines** · 2026-12-20 (Sun)
+1. (the first AI story picked for today)
+2. (the second AI story picked for today)
+3. (the third AI story picked for today)
+— AI summary · 24h_pi_lab Lab #1
+(no LLM key — 3 headlines (fallback mode))</pre>
+      </div>
+      <p class="article-footnote">Take screenshots with the status bar and time visible, and mask emails, webhook URLs, and API keys. If there's no evidence, don't write "it works."</p>
+    </section>
+
+    <!-- ================= NEXT ================= -->
+    <section class="sample-next" id="full-guide">
+      <div class="kicker">YOU'VE READ PART 1 &amp; 2 OF 6</div>
+      <h2>The full guide adds the other four parts — and the script.</h2>
+      <p class="muted">The same 22-page PDF continues with the Discord workspace, Gumroad fees and payouts, the 29-case research, six copy-paste prompts, the 7-day checklist, and the complete <code>news_digest.py</code> in Appendix C. The script is free on GitHub either way.</p>
+      <div class="grid-2">
+        <div class="card card-mint">
+          <div class="chip chip-paid">ENGLISH EDITION · 22 PAGES</div>
+          <h3>The 24/7 AI Team &amp; Raspberry Pi Lab — Setup Guide v1</h3>
+          <p class="muted small">22-page A4 PDF + news_digest.py · English · v1.0 (Dec 20, 2026)</p>
+          <div class="price-row">
+            <span class="price-now">$9</span>
+            <span class="price-badge">LAUNCH PRICE</span>
+            <span class="price-was">Reg. $19 after launch</span>
+          </div>
+          <a class="btn btn-primary btn-block" href="https://lab24h.gumroad.com/l/uybkzi" target="_blank" rel="noopener">Get the English Edition — $9 ↗</a>
+        </div>
+        <div class="card card-mint">
+          <div class="chip chip-paid">한국어판 · 22쪽</div>
+          <h3>24시간 돌아가는 AI 팀 &amp; 라즈베리파이 실험실 — 세팅 가이드 v1</h3>
+          <p class="muted small">22쪽 A4 PDF + news_digest.py · 한국어 · v1.0 (2026-12-20)</p>
+          <div class="price-row">
+            <span class="price-now">₩12,000</span>
+            <span class="price-was">정가 부풀리기·가짜 할인 없음</span>
+          </div>
+          <a class="btn btn-primary btn-block" href="https://lab24h.gumroad.com/l/24h-pi-lab-ai-team-setup-kr-v1" target="_blank" rel="noopener">한국어판 구매 — ₩12,000 ↗</a>
+        </div>
+      </div>
+      <div class="btn-row" style="margin-top:1.25rem">
+        <a class="btn btn-ghost" href="https://github.com/24h-pi-lab/pi-news-digest" target="_blank" rel="noopener">Get the free script ↗</a>
+        <a class="btn btn-soft" href="/gear/">Gear list →</a>
+        <a class="btn btn-soft" href="/">← Back to 24h.pi.lab</a>
+      </div>
+      <p class="article-footnote">Digital product · personal one-person license · no resale or redistribution. No income or results are guaranteed. Every number is tagged Measured / Estimate / Self-reported (unverified).</p>
+    </section>
+  </article>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="/"><span class="brand-mark">24h</span><span class="brand-text"><span class="brand-name">24h_pi_lab</span><span class="brand-domain">24h.pi.lab</span></span></a>
+        <p>A standalone lab: one Raspberry Pi 5 + SSD, a 24/7 caretaker, and the records from building it.</p>
+      </div>
+      <div class="footer-col">
+        <h3>Explore</h3>
+        <ul>
+          <li><a href="/sample/">Free sample chapter</a></li>
+          <li><a href="/blog/">Blog</a></li>
+          <li><a href="/gear/">Gear list</a></li>
+          <li><a href="https://github.com/24h-pi-lab/pi-news-digest" target="_blank" rel="noopener">Free script (GitHub)</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h3>Guide</h3>
+        <ul>
+          <li><a href="https://lab24h.gumroad.com/l/uybkzi" target="_blank" rel="noopener">English Edition — $9</a></li>
+          <li><a href="https://lab24h.gumroad.com/l/24h-pi-lab-ai-team-setup-kr-v1" target="_blank" rel="noopener">Korean Edition — ₩12,000</a></li>
+          <li><a href="/about/">About</a></li>
+          <li><a href="/contact/">Contact</a></li>
+          <li><a href="/privacy/">Privacy policy</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h3>Follow</h3>
+        <ul>
+          <li><a href="https://www.youtube.com/@24h_pi_lab" target="_blank" rel="noopener">YouTube · @24h_pi_lab</a></li>
+          <li><a href="https://www.threads.com/@24h.pi.lab" target="_blank" rel="noopener">Threads · @24h.pi.lab</a></li>
+          <li><a href="https://www.instagram.com/24h.pi.lab/" target="_blank" rel="noopener">Instagram · @24h.pi.lab</a></li>
+          <li><a href="https://litt.ly/24h.pi.lab" target="_blank" rel="noopener">Littly · litt.ly/24h.pi.lab</a></li>
+          <li><a href="https://github.com/24h-pi-lab" target="_blank" rel="noopener">GitHub · 24h-pi-lab</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div>© 2026 24h_pi_lab · 24h.pi.lab</div>
+      <div class="legal">No income or results are guaranteed. Numbers are tagged Measured / Estimate / Self-reported (unverified). Outbound product links may become affiliate links and will be marked on the Gear page; advertising, when enabled, is served by Google AdSense — see the <a href="/privacy/">Privacy Policy</a>.</div>
+    </div>
+  </div>
+</footer>
+</body>
+</html>
