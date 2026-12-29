@@ -13,6 +13,12 @@
     <priority>0.9</priority>
   </url>
   <url>
+    <loc>https://24h-pi-lab.github.io/blog/silent-cloud-fallback-local-llm-pi.html</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://24h-pi-lab.github.io/blog/pi-5-24-7-cron-ai-digest.html</loc>
     <lastmod>2026-12-28</lastmod>
     <changefreq>monthly</changefreq>
@@ -20,7 +26,7 @@
   </url>
   <url>
     <loc>https://24h-pi-lab.github.io/blog/</loc>
-    <lastmod>2026-12-28</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>

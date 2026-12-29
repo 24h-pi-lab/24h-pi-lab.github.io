@@ -11,6 +11,7 @@ Live: <https://24h-pi-lab.github.io/>
 | `sample/index.html` | Free sample chapter — Part 1 & 2 of the English Edition (role separation + Raspberry Pi 5 starter kit). |
 | `blog/index.html` | Blog index (lab logs & build notes). |
 | `blog/pi-5-24-7-cron-ai-digest.html` | Post #1 — the Lab #1 code, cron, failures, cost structure (1,500+ words EN). |
+| `blog/silent-cloud-fallback-local-llm-pi.html` | Post #2 — the silent cloud fallback trap: local Qwen3.5 2B on a Pi 500, the missing `--provider custom`, and three checks that catch a silent cloud fallback (~1,450 words EN). Links the free `$0+` checklist (`utm_source=github`) and the Make affiliate link with disclosure. |
 | `gear/index.html` | Gear / parts list (EN/KR toggle). Live affiliate link for Make (`https://www.make.com/en/register?pc=hpilab24h`, `rel="sponsored noopener"`) with an affiliate disclosure at the top and under the link. Hardware slots for Amazon Associates / Coupang Partners are still TBD placeholders. |
 | `about/index.html` | About the lab (brand independence, rules, AI involvement). |
 | `privacy/index.html` | Privacy Policy (static site, GitHub Pages logs, future Google AdSense cookies, affiliate links). |
