@@ -9,6 +9,7 @@ Live: <https://24h-pi-lab.github.io/>
 |---|---|
 | `index.html` | Main landing & funnel (EN default + KR/EN toggle). L0 free ($0+ checklist, GitHub script, `/sample/`) → L1 paid guide (Gumroad EN $9 / KR ₩12,000). |
 | `sample/index.html` | Free sample chapter — Part 1 & 2 of the English Edition (role separation + Raspberry Pi 5 starter kit). |
+| `resources/index.html` | Free Resource Hub (EN/KR toggle) — single landing page for comment-keyword traffic (`CHECK` / `PI` / `DIGEST`): L0 $0+ checklist (Gumroad with `utm_source=github&utm_medium=resources&utm_campaign=lead_hub`), `/sample/`, MIT script, both blog posts; L1 guide ($9 / ₩12,000); `/gear/` + Make affiliate link with disclosure; "Coming Soon" keyword-request table (no fake download buttons — planned items stay PLANNED until the file exists). |
 | `blog/index.html` | Blog index (lab logs & build notes). |
 | `blog/pi-5-24-7-cron-ai-digest.html` | Post #1 — the Lab #1 code, cron, failures, cost structure (1,500+ words EN). |
 | `blog/silent-cloud-fallback-local-llm-pi.html` | Post #2 — the silent cloud fallback trap: local Qwen3.5 2B on a Pi 500, the missing `--provider custom`, and three checks that catch a silent cloud fallback (~1,450 words EN). Links the free `$0+` checklist (`utm_source=github`) and the Make affiliate link with disclosure. |
