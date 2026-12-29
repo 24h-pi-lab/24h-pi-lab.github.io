@@ -1,0 +1,291 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The Silent Cloud Fallback Trap: Why "OK" From Your Local AI Agent Might Be Lying | 24h.pi.lab</title>
+  <meta name="description" content="A Raspberry Pi 500 ran Qwen3.5 2B locally, yet a cloud model answered. How one missing CLI flag silently turned a local run into a cloud run, and three checks that catch it.">
+  <meta name="author" content="24h_pi_lab">
+  <meta name="theme-color" content="#0B1D2A">
+  <link rel="canonical" href="https://24h-pi-lab.github.io/blog/silent-cloud-fallback-local-llm-pi.html">
+  <link rel="icon" type="image/png" href="/assets/avatar-v1.png">
+  <link rel="apple-touch-icon" href="/assets/avatar-v1.png">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="24h.pi.lab">
+  <meta property="og:title" content="The Silent Cloud Fallback Trap: Why &quot;OK&quot; From Your Local AI Agent Might Be Lying">
+  <meta property="og:description" content="A local 2B model answered &quot;OK&quot; and never saw the prompt. One missing flag, a silent cloud fallback, and three checks to catch it.">
+  <meta property="og:url" content="https://24h-pi-lab.github.io/blog/silent-cloud-fallback-local-llm-pi.html">
+  <meta property="og:image" content="https://24h-pi-lab.github.io/assets/cover-en.png">
+  <meta property="article:published_time" content="2026-12-29">
+  <meta property="article:author" content="24h_pi_lab">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="The Silent Cloud Fallback Trap: Why &quot;OK&quot; From Your Local AI Agent Might Be Lying">
+  <meta name="twitter:description" content="A Pi 500 ran Qwen3.5 2B locally. A cloud model answered. Three checks that catch a silent fallback.">
+  <meta name="twitter:image" content="https://24h-pi-lab.github.io/assets/cover-en.png">
+  <link rel="stylesheet" href="/assets/style.css">
+  <!-- Google AdSense: paste the AdSense script here once the site is approved. Not configured yet. -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "headline": "The Silent Cloud Fallback Trap: Why \"OK\" From Your Local AI Agent Might Be Lying",
+    "description": "A Raspberry Pi 500 ran Qwen3.5 2B locally, yet a cloud model answered. How one missing CLI flag silently turned a local run into a cloud run, and three checks that catch it.",
+    "datePublished": "2026-12-29",
+    "dateModified": "2026-12-29",
+    "inLanguage": "en",
+    "author": { "@type": "Organization", "name": "24h_pi_lab", "url": "https://24h-pi-lab.github.io/about/" },
+    "publisher": {
+      "@type": "Organization",
+      "name": "24h_pi_lab",
+      "logo": { "@type": "ImageObject", "url": "https://24h-pi-lab.github.io/assets/avatar-v1.png" }
+    },
+    "mainEntityOfPage": "https://24h-pi-lab.github.io/blog/silent-cloud-fallback-local-llm-pi.html",
+    "image": "https://24h-pi-lab.github.io/assets/cover-en.png",
+    "citation": "https://dev.to/emkra/qwen35-on-a-raspberry-pi-500-pure-assembly-an-openai-shim-and-real-tool-calls-1pcp"
+  }
+  </script>
+  <script src="/assets/site.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="/" aria-label="24h.pi.lab home">
+      <span class="brand-mark">24h</span>
+      <span class="brand-text"><span class="brand-name">24h_pi_lab</span><span class="brand-domain">24h.pi.lab</span></span>
+    </a>
+    <button class="nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="site-nav" data-nav-toggle>
+      <span></span><span></span><span></span>
+    </button>
+    <nav class="site-nav" id="site-nav" data-nav aria-label="Main">
+      <a href="/sample/">Free sample</a>
+      <a href="/blog/" aria-current="page">Blog</a>
+      <a href="/gear/">Gear</a>
+      <a href="/about/">About</a>
+      <a class="btn btn-primary btn-sm nav-cta" href="https://lab24h.gumroad.com/l/uybkzi" target="_blank" rel="noopener">Get the guide — $9</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="page-hero">
+    <div class="container container-narrow">
+      <div class="breadcrumb"><a href="/">Home</a> / <a href="/blog/">Blog</a> / Lab #2</div>
+      <div class="kicker">LAB LOG · LOCAL LLM · AGENT SAFETY · RASPBERRY PI 500</div>
+      <h1>The Silent Cloud Fallback Trap: Why "OK" From Your Local AI Agent Might Be Lying</h1>
+      <p class="lead">A Raspberry Pi 500 answered "OK", ran a terminal command and printed the result — on a model that was not the local one. One missing flag sent the job to the cloud. Here is how that happens, and the three checks that catch it.</p>
+      <div class="meta-row">
+        <span>By 24h_pi_lab</span>
+        <span>Published Dec 29, 2026</span>
+        <span>~7 min read</span>
+        <span>Lab #2 · Local endpoint wiring</span>
+      </div>
+    </div>
+  </section>
+
+  <article class="article-body">
+    <div class="table-of-contents">
+      <div class="toc-title">On this page</div>
+      <ol>
+        <li><a href="#wrong-model">A green check from the wrong model</a></li>
+        <li><a href="#what-happened">What happened: the 404 behind the "OK"</a></li>
+        <li><a href="#why-ok">Why "OK" is the most dangerous output</a></li>
+        <li><a href="#fix">The one-flag fix</a></li>
+        <li><a href="#checks">Three checks that catch a silent fallback</a></li>
+        <li><a href="#elsewhere">Where else fallbacks hide</a></li>
+        <li><a href="#untested">What we have not tested</a></li>
+        <li><a href="#checklist">The free checklist, and the tool we use</a></li>
+      </ol>
+    </div>
+
+    <h2 id="wrong-model">1. A green check from the wrong model</h2>
+    <p>On December 28, 2026, M. K. published a DEV Community build log: Qwen3.5 2B on a Raspberry Pi 500 (Cortex-A76, 8 GB RAM, Debian 12), running on a pure-assembly inference engine behind a small OpenAI-compatible shim. The interesting part is not the assembly. It is one warning line.</p>
+    <p>The shim, <code>openai_compat_shim.py</code>, listens on <code>127.0.0.1:8091</code>, speaks <code>/v1/chat/completions</code>, and translates OpenAI <code>tools</code> calls into the prompt format the model learned. It works: a forced <code>tool_choice</code> returns a proper <code>get_weather</code> call in 13 decoded tokens.</p>
+    <p>Then the author pointed an agent CLI at it with <code>--base-url</code>. The agent answered "OK", ran a terminal command through its tool loop, and printed the output. Everything looked green — except one warning line, easy to skim past: the provider had failed with HTTP 404 and the session had fallen back to a cloud model. The local 2B never saw those prompts.</p>
+    <h2 id="what-happened">2. What happened: the 404 behind the "OK"</h2>
+    <p>The invocation looked right:</p>
+    <div class="code-wrap">
+      <div class="code-bar"><span class="code-label">terminal · the invocation that fell back</span><button class="copy-btn" type="button" data-copy="prev">Copy</button></div>
+<pre class="code">hermes chat --base-url http://127.0.0.1:8091/v1 \
+  --api-key local -m qwen35-2b --oneshot -q "..."</pre>
+    </div>
+    <p>It does not. In that CLI, <code>--base-url</code> only applies together with <code>--provider custom</code>. Without it, the CLI treats the model name as unknown, tries other providers, and substitutes its default when they fail. Here the provider call came back HTTP 404, the session fell back to a cloud model, and the agent carried on in green.</p>
+    <div class="flow" role="img" aria-label="hermes chat with base-url only → model name unknown → other providers → HTTP 404 → fell back to cloud model → reply OK">
+      <div class="fbox dark"><b>hermes chat</b>--base-url only · no --provider custom</div>
+      <div class="arr">→</div>
+      <div class="fbox"><b>Model name unknown</b>tries other providers</div>
+      <div class="arr">→</div>
+      <div class="fbox"><b>HTTP 404</b>provider call failed</div>
+      <div class="arr">→</div>
+      <div class="fbox mint"><b>Fell back to cloud</b>default model answers</div>
+      <div class="arr">→</div>
+      <div class="fbox"><b>"OK" · exit 0</b>the tool ran</div>
+    </div>
+    <div class="table-wrap">
+      <table class="data compact">
+        <thead><tr><th style="width:28%">Signal</th><th style="width:34%">What it looked like</th><th>What was actually true</th></tr></thead>
+        <tbody>
+          <tr><td class="k">Agent reply · exit code</td><td>"OK" · 0</td><td>Written by a cloud model</td></tr>
+          <tr><td class="k">Tool call</td><td>Terminal command ran, output printed</td><td>Executed the cloud model's request</td></tr>
+          <tr><td class="k">Warning line</td><td>Easy to skim</td><td>The only hint that anything was wrong</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>With the flag added, the loop was real: the agent dispatched its terminal tool, the 2B's tool call ran <code>echo HERMES_TOOL_OK</code>, exit code 0, no fallback line. It took 2 min 8 s — mostly prefill at ~83 ms per token with a large tool-schema prompt. Numbers below are the source author's, from one Pi 500 run (bounded, not a soak):</p>
+    <div class="table-wrap">
+      <table class="data compact">
+        <thead><tr><th style="width:52%">Pi 500 · Qwen3.5 2B · Q4_0 · 8 GB (source run)</th><th>Result</th></tr></thead>
+        <tbody>
+          <tr><td class="k">Forced single tool call (get_weather, Berlin)</td><td>13 decoded tokens · 12.9 s prefill + 1.9 s decode</td></tr>
+          <tr><td class="k">Prefill with the tool-schema prompt</td><td>~83 ms / token</td></tr>
+          <tr><td class="k">Context that fits on 8 GB</td><td>65,536 tokens (2B) · 4,096 (4B)</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2 id="why-ok">3. Why "OK" is the most dangerous output</h2>
+    <p>A fallback is usually a feature: if a provider fails, try another so the job still finishes. Our Lab #1 digest does a labelled version — when the LLM call fails it still sends three raw headlines, marked "fallback mode". That one is fine: the message tells you which path ran.</p>
+    <p>The quiet version is different. One substitute that logs nothing and exits 0 breaks four things at once:</p>
+    <ul>
+      <li><strong>The privacy claim.</strong> The prompt was supposed to stay on the box. It did not.</li>
+      <li><strong>The measurement.</strong> Latency, quality, "can a 2B drive tool calls on a Pi" — every answer is now about a different model.</li>
+      <li><strong>The bill.</strong> Cloud tokens were spent on a run you booked as $0 in API fees.</li>
+      <li><strong>The test.</strong> The smoke test passed. Nothing will look wrong tomorrow either.</li>
+    </ul>
+    <p>On a Raspberry Pi lab the local part is the whole point: a run that quietly leaves the box is not a slow local run, it is not a local run. The source author's lesson is the right one: <strong>ask which process answered, not whether an answer appeared.</strong></p>
+
+    <h2 id="fix">4. The one-flag fix</h2>
+    <div class="code-wrap">
+      <div class="code-bar"><span class="code-label">terminal · the corrected invocation</span><button class="copy-btn" type="button" data-copy="prev">Copy</button></div>
+<pre class="code">hermes chat --provider custom --base-url http://127.0.0.1:8091/v1 \
+  --api-key local -m qwen35-2b --oneshot -q "..."</pre>
+    </div>
+    <p>With the provider pinned, the tool loop is real: the agent dispatched the terminal tool, the 2B's tool call executed <code>echo HERMES_TOOL_OK</code>, exit code 0, no fallback line anywhere. (The 2B paraphrased the tool output instead of quoting it — a 2B-class habit.)</p>
+    <p>The fix is one flag. Knowing you needed it is the work — so here are three checks.</p>
+
+    <h2 id="checks">5. Three checks that catch a silent fallback</h2>
+    <p>No new tool needed: a shell script, the CLI's output, and the local server's request log are enough.</p>
+
+    <h3>Check 1 — Pin the route, then prove it can fail</h3>
+    <p>Pass the provider, base URL, model name and a placeholder key explicitly. Then stop the local shim and rerun: it must fail. If it prints "OK" with nothing listening on 8091, your config has a fallback path.</p>
+    <div class="code-wrap">
+      <div class="code-bar"><span class="code-label">terminal · the unplug test</span><button class="copy-btn" type="button" data-copy="prev">Copy</button></div>
+<pre class="code"># With the local shim stopped, this command MUST fail.
+hermes chat --provider custom --base-url http://127.0.0.1:8091/v1 \
+  --api-key local -m qwen35-2b --oneshot -q "say OK"
+# Expected: connection refused or non-zero exit — never "OK".</pre>
+    </div>
+    <div class="callout callout-warn">
+      <div class="ttl">A route that cannot fail is a route you cannot trust.</div>
+      <p>Ten seconds of unplugging is the only proof that the local endpoint is the one answering.</p>
+    </div>
+
+    <h3>Check 2 — Fail the test on the warning line</h3>
+    <p>Exit code 0 is not the assertion. Capture stdout and stderr, grep for the words a fallback uses, and fail if any appear. If the response has a <code>model</code> field, assert it matches what you pinned.</p>
+    <div class="code-wrap">
+      <div class="code-bar"><span class="code-label">smoke-test.sh · fail on the warning line</span><button class="copy-btn" type="button" data-copy="prev">Copy</button></div>
+<pre class="code"># Prompt asks the agent to run: echo HERMES_TOOL_OK
+OUT=$(hermes chat --provider custom --base-url http://127.0.0.1:8091/v1 \
+  --api-key local -m qwen35-2b --oneshot -q "..." 2&gt;&amp;1)
+echo "$OUT" | grep -Eqi 'fallback|falling back|HTTP 404|provider.*fail' \
+  &amp;&amp; { echo "FAIL: fallback warning"; exit 1; }
+echo "$OUT" | grep -q 'HERMES_TOOL_OK' || { echo "FAIL: tool did not run"; exit 1; }</pre>
+    </div>
+    <p>The source author added exactly this: "Grep for the fallback warning in your smoke tests and fail the check when it shows up; ours now does." Keep the pattern list short and literal.</p>
+
+    <h3>Check 3 — Count the requests on the server side</h3>
+    <p>A client can be wrong about who answered; the server's record cannot. The shim advertises its context length on <code>/v1/models</code> (65,536 for the 2B, 4,096 for the 4B). Then count requests arriving at <code>127.0.0.1:8091</code> during a run: zero means nothing local answered.</p>
+    <div class="code-wrap">
+      <div class="code-bar"><span class="code-label">smoke-test.sh · server-side request count</span><button class="copy-btn" type="button" data-copy="prev">Copy</button></div>
+<pre class="code"># Log one line per request in the shim, then compare around a run:
+before=$(wc -l &lt; ~/shim/requests.log)
+#   ... run the agent ...
+after=$(wc -l &lt; ~/shim/requests.log)
+[ "$after" -gt "$before" ] || { echo "FAIL: local shim saw no request"; exit 1; }</pre>
+    </div>
+    <p>If all three pass, you have a run you can write down.</p>
+
+    <h2 id="elsewhere">6. Where else fallbacks hide</h2>
+    <p>One CLI's flag is only one shape. The pattern is the same wherever a layer may choose a model:</p>
+    <ul>
+      <li><strong>Unknown model name → default provider.</strong> The case above.</li>
+      <li><strong>Timeout → retry elsewhere.</strong> A router with a retry budget may hand the job to a hosted model instead of waiting for a slow local prefill.</li>
+      <li><strong>Context too long → a bigger model.</strong> The 4B only runs at 4k context on 8 GB, so a layer that reroutes a long prompt can send it to the cloud with no error at all.</li>
+    </ul>
+    <p>Any layer allowed to choose a model can choose the wrong one. If it can choose, count it in the smoke test.</p>
+
+    <h2 id="untested">7. What we have not tested</h2>
+    <ul>
+      <li>The incident and every number above are the source author's, from one bounded run on one Pi 500 (8 GB). We have not re-run any of it.</li>
+      <li>We have not run a local model on our own Pi 5 yet. Lab #1 still calls a hosted endpoint or sends three raw headlines. A local-model smoke test with the three checks is on the list — <span class="badge badge-plan">Planned</span>.</li>
+      <li>We have not mapped which agent CLIs fall back by default. Assume any might, until the unplug test says otherwise.</li>
+    </ul>
+
+    <h2 id="checklist">8. The free checklist, and the tool we use</h2>
+    <p>If you would rather have a list than a story: the 24h.pi.lab 24/7 Setup Checklist is a free ($0+) two-page PDF with 36 checkboxes — parts, OS, <code>.env</code>, cron, and the checks around them.</p>
+    <div class="btn-row">
+      <a class="btn btn-primary" href="https://lab24h.gumroad.com/l/pi-setup-checklist?utm_source=github&amp;utm_medium=community&amp;utm_campaign=launch_20261229" target="_blank" rel="noopener">Get the free checklist ($0+) ↗</a>
+      <a class="btn btn-ghost" href="/blog/pi-5-24-7-cron-ai-digest.html">Read the Lab #1 build →</a>
+    </div>
+
+    <h3 id="tool">The tool we use for the other half (affiliate link)</h3>
+    <p>The Pi runs the 07:00 script on its own. For what touches other apps — a spreadsheet, a form, a notification chain — we use Make, a visual automation tool with a free tier: <a href="https://www.make.com/en/register?pc=hpilab24h" target="_blank" rel="sponsored noopener">https://www.make.com/en/register?pc=hpilab24h ↗</a></p>
+    <p class="article-footnote">Affiliate disclosure: if you sign up for Make through this link (referral code hpilab24h), 24h_pi_lab may earn a commission at no extra cost to you; plans and prices are set by Make — check them at checkout.</p>
+
+    <hr>
+
+    <p>Source: <a href="https://dev.to/emkra/qwen35-on-a-raspberry-pi-500-pure-assembly-an-openai-shim-and-real-tool-calls-1pcp" target="_blank" rel="noopener">Qwen3.5 on a Raspberry Pi 500: pure assembly, an OpenAI shim, and real tool calls</a> (M. K., DEV Community, Dec 28, 2026).</p>
+
+    <div class="post-foot">
+      <p><strong>Disclosure &amp; notes.</strong> Written by 24h_pi_lab. The incident and measurements are the original author's; the three checks are ours. Drafted with an AI assistant. No income or results are guaranteed. Outbound product links may be affiliate links and are disclosed on this page. See the <a href="/privacy/">Privacy Policy</a>.</p>
+      <p><a href="/blog/">← All posts</a> · <a href="/about/">About 24h_pi_lab</a> · <a href="/contact/">Contact</a></p>
+    </div>
+  </article>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="/"><span class="brand-mark">24h</span><span class="brand-text"><span class="brand-name">24h_pi_lab</span><span class="brand-domain">24h.pi.lab</span></span></a>
+        <p>A standalone lab: one Raspberry Pi 5 + SSD, a 24/7 caretaker, and the records from building it.</p>
+      </div>
+      <div class="footer-col">
+        <h3>Explore</h3>
+        <ul>
+          <li><a href="/sample/">Free sample chapter</a></li>
+          <li><a href="/blog/">Blog</a></li>
+          <li><a href="/gear/">Gear list</a></li>
+          <li><a href="https://github.com/24h-pi-lab/pi-news-digest" target="_blank" rel="noopener">Free script (GitHub)</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h3>Guide</h3>
+        <ul>
+          <li><a href="https://lab24h.gumroad.com/l/uybkzi" target="_blank" rel="noopener">English Edition — $9</a></li>
+          <li><a href="https://lab24h.gumroad.com/l/24h-pi-lab-ai-team-setup-kr-v1" target="_blank" rel="noopener">Korean Edition — ₩12,000</a></li>
+          <li><a href="/about/">About</a></li>
+          <li><a href="/contact/">Contact</a></li>
+          <li><a href="/privacy/">Privacy policy</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h3>Follow</h3>
+        <ul>
+          <li><a href="https://www.youtube.com/@24h_pi_lab" target="_blank" rel="noopener">YouTube · @24h_pi_lab</a></li>
+          <li><a href="https://www.threads.com/@24h.pi.lab" target="_blank" rel="noopener">Threads · @24h.pi.lab</a></li>
+          <li><a href="https://www.instagram.com/24h.pi.lab/" target="_blank" rel="noopener">Instagram · @24h.pi.lab</a></li>
+          <li><a href="https://litt.ly/24h.pi.lab" target="_blank" rel="noopener">Littly · litt.ly/24h.pi.lab</a></li>
+          <li><a href="https://github.com/24h-pi-lab" target="_blank" rel="noopener">GitHub · 24h-pi-lab</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div>© 2026 24h_pi_lab · 24h.pi.lab</div>
+      <div class="legal">No income or results are guaranteed. Numbers are tagged Measured / Estimate / Self-reported (unverified). Outbound product links may become affiliate links and will be marked on the Gear page; advertising, when enabled, is served by Google AdSense — see the <a href="/privacy/">Privacy Policy</a>.</div>
+    </div>
+  </div>
+</footer>
+</body>
+</html>
