@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>OpenAI $100/mo vs a Raspberry Pi 5? The Real Math | 24h.pi.lab</title>
+  <meta name="description" content="A $100/month cloud AI agent vs our own Raspberry Pi 5 + SSD running 24/7. Upfront cost, electricity, API spend, speed limits — the full bill with every number tagged Measured or Estimate.">
+  <meta name="author" content="24h_pi_lab">
+  <meta name="theme-color" content="#0B1D2A">
+  <link rel="canonical" href="https://24h-pi-lab.github.io/blog/case-069-local-pi-agent-vs-cloud.html">
+  <link rel="icon" type="image/png" href="/assets/avatar-v1.png">
+  <link rel="apple-touch-icon" href="/assets/avatar-v1.png">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="24h.pi.lab">
+  <meta property="og:title" content="OpenAI $100/mo vs a Raspberry Pi 5? The Real Math">
+  <meta property="og:description" content="What a $100/month cloud agent really costs against a $100–150 Pi 5 + SSD kit that runs one job 24/7 — plus the limits nobody puts in the thumbnail.">
+  <meta property="og:url" content="https://24h-pi-lab.github.io/blog/case-069-local-pi-agent-vs-cloud.html">
+  <meta property="og:image" content="https://24h-pi-lab.github.io/assets/cover-en.png">
+  <meta property="article:published_time" content="2026-12-31">
+  <meta property="article:author" content="24h_pi_lab">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="OpenAI $100/mo vs a Raspberry Pi 5? The Real Math">
+  <meta name="twitter:description" content="The full bill: ~$100–150 once, 3–5 W, $0/mo API in fallback mode — and the honest limits of a Pi 5 agent.">
+  <meta name="twitter:image" content="https://24h-pi-lab.github.io/assets/cover-en.png">
+  <link rel="stylesheet" href="/assets/style.css">
+  <!-- Google AdSense: paste the AdSense script here once the site is approved. Not configured yet. -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "headline": "OpenAI $100/mo vs a Raspberry Pi 5? The Real Math",
+    "description": "A $100/month cloud AI agent vs our own Raspberry Pi 5 + SSD running 24/7. Upfront cost, electricity, API spend, speed limits — the full bill with every number tagged Measured or Estimate.",
+    "datePublished": "2026-12-31",
+    "dateModified": "2026-12-31",
+    "inLanguage": "en",
+    "author": { "@type": "Organization", "name": "24h_pi_lab", "url": "https://24h-pi-lab.github.io/about/" },
+    "publisher": {
+      "@type": "Organization",
+      "name": "24h_pi_lab",
+      "logo": { "@type": "ImageObject", "url": "https://24h-pi-lab.github.io/assets/avatar-v1.png" }
+    },
+    "mainEntityOfPage": "https://24h-pi-lab.github.io/blog/case-069-local-pi-agent-vs-cloud.html",
+    "image": "https://24h-pi-lab.github.io/assets/cover-en.png",
+    "video": {
+      "@type": "VideoObject",
+      "name": "OpenAI $100/mo vs a Raspberry Pi 5? The Real Math",
+      "description": "The 4-step real math of running an AI agent on a Raspberry Pi 5 vs a $100/mo cloud subscription.",
+      "thumbnailUrl": "https://i.ytimg.com/vi/TRXBS3PXWYo/hq2.jpg",
+      "uploadDate": "2026-12-31",
+      "embedUrl": "https://www.youtube.com/embed/TRXBS3PXWYo"
+    },
+    "citation": "https://www.youtube.com/watch?v=XZp0-GFENLU"
+  }
+  </script>
+  <script src="/assets/site.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="/" aria-label="24h.pi.lab home">
+      <span class="brand-mark">24h</span>
+      <span class="brand-text"><span class="brand-name">24h_pi_lab</span><span class="brand-domain">24h.pi.lab</span></span>
+    </a>
+    <button class="nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="site-nav" data-nav-toggle>
+      <span></span><span></span><span></span>
+    </button>
+    <nav class="site-nav" id="site-nav" data-nav aria-label="Main">
+      <a href="/sample/">Free sample</a>
+      <a href="/blog/" aria-current="page">Blog</a>
+      <a href="/gear/">Gear</a>
+      <a href="/about/">About</a>
+      <a class="btn btn-primary btn-sm nav-cta" href="/resources/?utm_source=blog&utm_medium=nav&utm_campaign=en_20261231_0330">Free checklist</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="page-hero">
+    <div class="container container-narrow">
+      <div class="breadcrumb"><a href="/">Home</a> / <a href="/blog/">Blog</a> / Case #069</div>
+      <div class="kicker">CASE STUDY #069 · DEC 31, 2026 · ~5 MIN READ</div>
+      <h1>OpenAI $100/mo vs a Raspberry Pi 5? The Real Math</h1>
+      <p class="lead">A $100/month cloud AI agent against our own Raspberry Pi 5 + SSD that has to stay on 24/7. Here is the whole bill — and the limits we won't hide.</p>
+      <div class="meta-row">
+        <span>By 24h_pi_lab</span>
+        <span>Published Dec 31, 2026</span>
+        <span>~5 min read</span>
+        <span>Case #069 · format: playbook</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-tight">
+    <div class="container" style="max-width:780px">
+      <div style="position:relative;padding-bottom:56.25%;height:0;overflow:hidden;border-radius:12px;margin-bottom:1rem;background:#0b101c;">
+        <iframe src="https://www.youtube.com/embed/TRXBS3PXWYo" title="OpenAI $100/mo vs a Raspberry Pi 5? The Real Math" style="position:absolute;top:0;left:0;width:100%;height:100%;border:0;" allowfullscreen loading="lazy"></iframe>
+      </div>
+      <p class="muted small">Watch the 46-second Short on YouTube: <a href="https://www.youtube.com/shorts/TRXBS3PXWYo?utm_source=blog&utm_medium=embed&utm_campaign=en_20261231_0330" target="_blank" rel="noopener">youtube.com/shorts/TRXBS3PXWYo ↗</a></p>
+
+      <h2>The video that started this</h2>
+      <p><strong>Mayukh Builds</strong> (3.53k subscribers) published <em>"OpenAI Charges $100/Month. My Local AI Agent Runs on a Pi!"</em> — 12:26 long, about 39k views, roughly 11× his subscriber count (<a href="https://www.youtube.com/watch?v=XZp0-GFENLU" target="_blank" rel="noopener">original video</a>). His build runs a Raspberry Pi 5 with an AI HAT+ 2, Qwen3 1.7B, Whisper for speech-to-text, Kokoro for text-to-speech, and a custom wake word, wired into Home Assistant. The video also has an "honest verdict" chapter on its limits and a one-line installer on GitHub. These are the source creator's claims — we haven't run his build.</p>
+      <p>What we <em>have</em> run, since Dec 19, is a smaller job on a plain Raspberry Pi 5 (16 GB) + SSD: one cron job at 07:00 that pulls AI/tech headlines, asks an OpenAI-compatible endpoint for a three-line summary, and posts it to a Discord channel. So this post puts the real bill next to a $100/mo cloud agent and marks every number <span class="badge badge-est">Estimate</span> or <span class="badge badge-meas">Measured</span>.</p>
+
+      <h2 id="math">The math in 4 steps</h2>
+      <div class="table-wrap">
+        <table class="data">
+          <thead><tr><th style="width:22%">Step</th><th style="width:30%">Cloud agent — $100/mo</th><th>Raspberry Pi 5 — always on</th></tr></thead>
+          <tbody>
+            <tr>
+              <td class="k">01 · Upfront</td>
+              <td>$0 hardware. The vendor runs the machine.</td>
+              <td><strong>~$100–150 once</strong> for the kit (Pi 5 + NVMe SSD, cooler, 27 W PSU, case) <span class="badge badge-est">Estimate</span> — price varies by RAM, SSD and store; check at checkout.</td>
+            </tr>
+            <tr>
+              <td class="k">02 · Monthly fee</td>
+              <td><strong>$100/mo = $1,200 a year</strong>, recurring. Cancel and the agent stops.</td>
+              <td><strong>$0</strong> subscription. No hosting fee, no per-seat pricing.</td>
+            </tr>
+            <tr>
+              <td class="k">03 · Electricity</td>
+              <td>Included in the subscription (the server is theirs).</td>
+              <td><strong>3–5 W</strong> → 2.2–3.6 kWh/month → <strong>~$0.40–0.75/mo</strong> at $0.15/kWh <span class="badge badge-est">Estimate</span>. Your rate differs.</td>
+            </tr>
+            <tr>
+              <td class="k">04 · AI / API</td>
+              <td>Included — frontier model, big context, fast.</td>
+              <td><strong>$0/mo</strong> in fallback mode (top 3 raw headlines still post daily) · a cheap API costs a few cents a day for one call · a local model is $0 in API fees but uses RAM, power and speed.</td>
+            </tr>
+            <tr>
+              <td class="k">05 · Speed &amp; capability</td>
+              <td>Frontier reasoning, long context, many tools, fast responses, vendor-managed uptime.</td>
+              <td><strong>Slower and weaker.</strong> Small local models on a Pi are not a frontier agent; no 1M-token context; one fixed job at a time. Our job takes one call a day.</td>
+            </tr>
+            <tr>
+              <td class="k">06 · Reliability</td>
+              <td>You trust the vendor's uptime page.</td>
+              <td>You own the failures: power, SSD, cron. <strong>A cron job that never starts is silent</strong> — add a dead-man's switch and keep logs.</td>
+            </tr>
+            <tr>
+              <td class="k">07 · Where data lives</td>
+              <td>On the vendor's servers.</td>
+              <td>On your SSD. Logs are text files you can <code>tail</code>.</td>
+            </tr>
+            <tr>
+              <td class="k">08 · What it's good for</td>
+              <td>General reasoning, writing, many ad-hoc tasks.</td>
+              <td>One small, fixed job that repeats every day — a 24/7 caretaker, not a genius.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="muted small">Tags: <span class="badge badge-meas">Measured</span> = from our own logs on the Pi; <span class="badge badge-est">Estimate</span> = arithmetic from published prices or typical rates — not a quote. No income is promised.</p>
+
+      <h2>What the Pi 5 actually runs (Measured)</h2>
+      <ul>
+        <li><strong>Hardware:</strong> Raspberry Pi 5 16 GB + NVMe SSD (always on at home, 3–5 W).</li>
+        <li><strong>Job:</strong> 07:00 KST, once a day — RSS/Atom headlines → keyword filter → one OpenAI-compatible chat/completions call → three-line summary → one Discord webhook message.</li>
+        <li><strong>Code:</strong> ~225 lines of Python, standard library only, no <code>pip install</code>. MIT-licensed: <a href="https://github.com/24h-pi-lab/pi-news-digest" target="_blank" rel="noopener">github.com/24h-pi-lab/pi-news-digest</a>.</li>
+        <li><strong>Failure design:</strong> no API key or a failed call → falls back to the raw top 3 headlines instead of going quiet; <code>state/last_run.json</code> stops double posts; logs go to <code>logs/digest.log</code>.</li>
+        <li><strong>Where the numbers come from:</strong> the full cost table in <a href="/blog/pi-5-24-7-cron-ai-digest.html">Lab #1 — Running a 24/7 AI news digest on a Raspberry Pi 5 with cron</a>.</li>
+      </ul>
+
+      <h2>The honest limits</h2>
+      <ol>
+        <li><strong>A Pi 5 is not a $100/mo frontier agent.</strong> Small local models are slower and weaker and answer with less reasoning. No 1M-token context. If your work needs general reasoning, the subscription is the tool and the Pi is not.</li>
+        <li><strong>One job, not everything.</strong> Ours does one thing: a three-line news digest at 07:00 → Discord. That is the whole job. A second job needs its own script, its own failure log, and its own test.</li>
+        <li><strong>No "set and forget."</strong> A cron job that never starts is silent unless something watches it. We still need a dead-man's switch and we keep a <code>failures.md</code>.</li>
+        <li><strong>$0/mo API is the fallback mode, not a magic model.</strong> In fallback mode you get raw headlines. If you want summaries you pay usage-based API fees (a few cents a day for one small call, <span class="badge badge-est">Estimate</span>) or you run a local model and pay in RAM, power and speed.</li>
+      </ol>
+
+      <h2>The playbook (what we'd tell a friend)</h2>
+      <ol>
+        <li><strong>Pick one job</strong> that repeats once a day. Small enough to fail loudly.</li>
+        <li><strong>Write down the real cost</strong> — one-time hardware, watts, API spend — and tag each number Measured or Estimate.</li>
+        <li><strong>Make failure visible:</strong> fallback output instead of silence, a state file, and a log you can read.</li>
+        <li><strong>Let it run for a week</strong> before you trust it, then read the failure log every day.</li>
+      </ol>
+
+      <div class="callout" style="margin-top:2rem;padding:1.5rem;border:1px solid #2e446c;border-radius:12px;background:#121b2e;">
+        <h3 style="margin-top:0;">Free checklist &amp; parts list</h3>
+        <p>The 36-point Raspberry Pi 5 setup checklist (EN + KR) and the parts list we used — full links in the pinned comment on the Short.</p>
+        <p>
+          <a class="btn btn-primary" href="/resources/?utm_source=blog&utm_medium=cta&utm_campaign=en_20261231_0330">Resource hub →</a>
+          <a class="btn btn-soft" href="/gear/?utm_source=blog&utm_medium=cta&utm_campaign=en_20261231_0330">Gear list →</a>
+        </p>
+      </div>
+
+      <p class="muted small" style="margin-top:1.5rem">Sources: Mayukh Builds — <a href="https://www.youtube.com/watch?v=XZp0-GFENLU" target="_blank" rel="noopener">OpenAI Charges $100/Month. My Local AI Agent Runs on a Pi!</a> (claims: 3.53k subs, ~39k views, 12:26, as of Dec 31, 2026 01:29 KST; hardware/model claims are his, not tested by us). Our own build records: 24h.pi.lab Lab #1 blog post and <a href="https://github.com/24h-pi-lab/pi-news-digest" target="_blank" rel="noopener">pi-news-digest</a>.</p>
+
+      <div class="post-foot">
+        <p><strong>Disclosure &amp; notes.</strong> Written by 24h_pi_lab. Drafted and voiced with an AI assistant (TTS narration). Numbers are tagged Measured / Estimate — no income or results are guaranteed. Outbound product links on the <a href="/gear/">Gear page</a> may be affiliate links and are disclosed there. See the <a href="/privacy/">Privacy Policy</a>.</p>
+        <p><a href="/blog/">← All posts</a> · <a href="/about/">About 24h_pi_lab</a> · <a href="/contact/">Contact</a></p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="/"><span class="brand-mark">24h</span><span class="brand-text"><span class="brand-name">24h_pi_lab</span><span class="brand-domain">24h.pi.lab</span></span></a>
+        <p>A standalone lab: one Raspberry Pi 5 + SSD, a 24/7 caretaker, and the records from building it.</p>
+      </div>
+      <div class="footer-col">
+        <h3>Explore</h3>
+        <ul>
+          <li><a href="/sample/">Free sample chapter</a></li>
+          <li><a href="/blog/">Blog</a></li>
+          <li><a href="/gear/">Gear list</a></li>
+          <li><a href="https://github.com/24h-pi-lab/pi-news-digest" target="_blank" rel="noopener">Free script (GitHub)</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h3>Guide</h3>
+        <ul>
+          <li><a href="https://lab24h.gumroad.com/l/uybkzi" target="_blank" rel="noopener">English Edition — $9</a></li>
+          <li><a href="https://lab24h.gumroad.com/l/24h-pi-lab-ai-team-setup-kr-v1" target="_blank" rel="noopener">Korean Edition — ₩12,000</a></li>
+          <li><a href="/about/">About</a></li>
+          <li><a href="/contact/">Contact</a></li>
+          <li><a href="/privacy/">Privacy policy</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h3>Follow</h3>
+        <ul>
+          <li><a href="https://www.youtube.com/@24h_pi_lab" target="_blank" rel="noopener">YouTube · @24h_pi_lab</a></li>
+          <li><a href="https://www.threads.com/@24h.pi.lab" target="_blank" rel="noopener">Threads · @24h.pi.lab</a></li>
+          <li><a href="https://www.instagram.com/24h.pi.lab/" target="_blank" rel="noopener">Instagram · @24h.pi.lab</a></li>
+          <li><a href="https://litt.ly/24h.pi.lab" target="_blank" rel="noopener">Littly · litt.ly/24h.pi.lab</a></li>
+          <li><a href="https://github.com/24h-pi-lab" target="_blank" rel="noopener">GitHub · 24h-pi-lab</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div>© 2026 24h_pi_lab · 24h.pi.lab</div>
+      <div class="legal">No income or results are guaranteed. Numbers are tagged Measured / Estimate / Self-reported (unverified). Outbound product links may become affiliate links and will be marked on the Gear page; advertising, when enabled, is served by Google AdSense — see the <a href="/privacy/">Privacy Policy</a>.</div>
+    </div>
+  </div>
+</footer>
+</body>
+</html>
